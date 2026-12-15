@@ -71,11 +71,12 @@
             padding: 8px 12px;
         }
 
-        /* Book Box - Fixed 3:4 Portrait Proportion Matching Cover & Border Artwork */
+        /* Book Box - FIX: rasio dikunci PERSIS 3:4 (0.75) sesuai semua aset (cover, border, paper, art).
+           Sebelumnya 0.72 sehingga semua gambar ketarik/gepeng sedikit. */
         .book {
             position: relative;
-            width: min(94vw, calc((100dvh - 108px) * 0.72), 450px);
-            height: min(calc(100dvh - 108px), calc(94vw / 0.72), 625px);
+            width: min(94vw, calc((100dvh - 112px) * 0.75), 450px);
+            height: min(calc(100dvh - 112px), calc(94vw / 0.75), 600px);
             transform-style: preserve-3d;
             border-radius: 14px;
             box-shadow: 
@@ -98,9 +99,6 @@
             will-change: transform;
         }
 
-        /* FIX 1: gerakan horizontal diserahkan ke JS (drag-to-flip),
-           gerakan vertikal tetap boleh scroll (teks panjang & form RSVP).
-           Tanpa ini, browser HP nyuri gesture lalu nembak pointercancel. */
         .sheet,
         .sheet * {
             touch-action: pan-y;
@@ -172,6 +170,46 @@
             justify-content: space-between;
             z-index: 10;
             overflow: hidden;
+        }
+
+        /* ============================================================
+           ART PAGES (image1, image2, image3)
+           Gambar-gambar ini sudah lengkap: kertas + border mawar + banner judul.
+           Jadi dipakai FULL-PAGE (bukan dikecilin di dalam frame lagi),
+           teks cerita ditaruh di kartu perkamen di bagian bawah.
+           ============================================================ */
+        .art-face {
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-color: #f2ead3;
+        }
+
+        .art-card {
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            bottom: 9.5%;
+            max-height: 40%;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 12px 6px;
+            border-radius: 10px;
+            border: 1px solid rgba(156, 122, 60, 0.65);
+            background: rgba(246, 238, 216, 0.94);
+            box-shadow: 0 6px 18px rgba(42, 16, 12, 0.35);
+            z-index: 10;
+        }
+
+        .art-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .art-card .chapter-title {
+            font-size: clamp(11px, 3vw, 14px);
         }
 
         /* Typography */
@@ -324,29 +362,22 @@
                     </div>
                 </div>
 
-                <!-- PAGE 2: CHAPTER I (The Princess) -->
+                <!-- PAGE 2: CHAPTER I (The Princess) — ART PAGE image1.jpeg -->
                 <div class="sheet" id="sheet-1" data-page="2">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
+                    <div class="page-face art-face" style="background-image: url('image1.jpeg');" role="img" aria-label="The Princess">
                         <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch1_title">Chapter I: The Princess</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
 
-                            <div class="portrait-frame h-[34%] aspect-[3/4] mx-auto my-1.5 rounded-sm overflow-hidden shrink-0">
-                                <img src="image1.jpeg" alt="The Princess" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
+                        <div class="art-card">
+                            <h2 class="chapter-title shrink-0" data-i18n="ch1_title">Chapter I: The Princess</h2>
+                            <div class="w-12 h-[1px] bg-burgundy/30 mx-auto my-1 shrink-0"></div>
+                            <div class="art-scroll custom-scroll">
+                                <div class="story-text space-y-1" data-i18n="ch1_body">
+                                    <p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p>
+                                    <p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p>
+                                    <p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>
+                                </div>
                             </div>
-
-                            <div class="story-text space-y-1.5 my-auto" data-i18n="ch1_body">
-                                <p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p>
-                                <p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p>
-                                <p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
+                            <div class="flex flex-col items-center shrink-0 pt-1.5">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
                                     <span>Page 1 of 8</span>
@@ -358,30 +389,23 @@
                     </div>
                 </div>
 
-                <!-- PAGE 3: CHAPTER II (The Dark Knight) -->
+                <!-- PAGE 3: CHAPTER II (The Dark Knight) — ART PAGE image2.jpeg -->
                 <div class="sheet" id="sheet-2" data-page="3">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
+                    <div class="page-face art-face" style="background-image: url('image2.jpeg');" role="img" aria-label="The Dark Knight">
                         <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch2_title">Chapter II: The Dark Knight</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
 
-                            <div class="portrait-frame h-[33%] aspect-[3/4] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
-                                <img src="image2.jpeg" alt="The Dark Knight" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
+                        <div class="art-card">
+                            <h2 class="chapter-title shrink-0" data-i18n="ch2_title">Chapter II: The Dark Knight</h2>
+                            <div class="w-12 h-[1px] bg-burgundy/30 mx-auto my-1 shrink-0"></div>
+                            <div class="art-scroll custom-scroll">
+                                <div class="story-text space-y-1" data-i18n="ch2_body">
+                                    <p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p>
+                                    <p>He was no prince. He wore no crown. He sought no throne.</p>
+                                    <p>Yet beneath his cold steel armor lay a heart capable of the deepest love.</p>
+                                    <p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>
+                                </div>
                             </div>
-
-                            <div class="story-text space-y-1 my-auto" data-i18n="ch2_body">
-                                <p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p>
-                                <p>He was no prince. He wore no crown. He sought no throne.</p>
-                                <p>Yet beneath his cold steel armor lay a heart capable of the deepest love.</p>
-                                <p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
+                            <div class="flex flex-col items-center shrink-0 pt-1.5">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
                                     <span>Page 2 of 8</span>
@@ -393,7 +417,7 @@
                     </div>
                 </div>
 
-                <!-- PAGE 4: CHAPTER III (The Meeting - Emblem + Extended Misty Rainy Night Narrative) -->
+                <!-- PAGE 4: CHAPTER III (The Meeting - Emblem) -->
                 <div class="sheet" id="sheet-3" data-page="4">
                     <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
@@ -405,8 +429,9 @@
                                 <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <div class="my-1 flex justify-center items-center h-[24%] shrink-0">
-                                <img src="chapter4-emblem.png" alt="Steel & Roses Emblem" class="h-full w-auto object-contain drop-shadow-[0_3px_8px_rgba(42,16,12,0.22)]">
+                            <!-- FIX: emblem PNG punya background putih -> mix-blend-multiply biar nyatu sama kertas, dan dibesarin -->
+                            <div class="my-1 flex justify-center items-center h-[30%] shrink-0">
+                                <img src="chapter4-emblem.png" alt="Steel & Roses Emblem" class="h-full w-auto object-contain mix-blend-multiply">
                             </div>
 
                             <div class="story-text space-y-1 my-auto overflow-y-auto custom-scroll pr-0.5" data-i18n="ch3_body">
@@ -427,28 +452,21 @@
                     </div>
                 </div>
 
-                <!-- PAGE 5: CHAPTER IV (Through Every Trial - Swapped Couple Sketch image3.jpeg) -->
+                <!-- PAGE 5: CHAPTER IV (Through Every Trial) — ART PAGE image3.jpeg -->
                 <div class="sheet" id="sheet-4" data-page="5">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
+                    <div class="page-face art-face" style="background-image: url('image3.jpeg');" role="img" aria-label="Through Every Trial">
                         <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch4_title">Chapter IV: Through Every Trial</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
 
-                            <div class="portrait-frame h-[30%] aspect-[4/3] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
-                                <img src="image3.jpeg" alt="Through Every Trial" class="w-full h-full object-cover object-center sepia-[0.12] contrast-[1.03]">
+                        <div class="art-card">
+                            <h2 class="chapter-title shrink-0" data-i18n="ch4_title">Chapter IV: Through Every Trial</h2>
+                            <div class="w-12 h-[1px] bg-burgundy/30 mx-auto my-1 shrink-0"></div>
+                            <div class="art-scroll custom-scroll">
+                                <div class="story-text space-y-1" data-i18n="ch4_body">
+                                    <p><span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.</p>
+                                    <p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home—vowing together to begin their forever.</p>
+                                </div>
                             </div>
-
-                            <div class="story-text space-y-1 my-auto overflow-y-auto custom-scroll pr-0.5" data-i18n="ch4_body">
-                                <p><span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.</p>
-                                <p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home—vowing together to begin their forever.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
+                            <div class="flex flex-col items-center shrink-0 pt-1.5">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
                                     <span>Page 4 of 8</span>
@@ -460,7 +478,7 @@
                     </div>
                 </div>
 
-                <!-- PAGE 6: THE WEDDING ANNOUNCEMENT (New Medallion Asset image4.jpg) -->
+                <!-- PAGE 6: THE WEDDING ANNOUNCEMENT (image4.jpg) -->
                 <div class="sheet" id="sheet-5" data-page="6">
                     <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
@@ -482,8 +500,10 @@
                                 <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Ali</h1>
                             </div>
 
-                            <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
-                                <img src="image4.jpg" alt="Tiara & Ali Wedding Announcement" class="w-full h-full object-cover object-top sepia-[0.12]">
+                            <!-- FIX: image4 sudah berbentuk lingkaran + margin kertas. Di-zoom 1.1x supaya lingkarannya pas
+                                 memenuhi frame bulat (nggak ada cincin ganda), dan frame dibesarin. -->
+                            <div class="portrait-frame h-[35%] aspect-square rounded-full overflow-hidden shrink-0">
+                                <img src="image4.jpg" alt="Tiara & Ali Wedding Announcement" class="w-full h-full object-cover" style="transform: scale(1.1);">
                             </div>
 
                             <p class="text-[12px] sm:text-[13.5px] text-burgundy/90 font-garamond leading-snug" data-i18n="ann_outro">
@@ -624,8 +644,10 @@
                                 "For even in the darkest of kingdoms, love could shine brighter than any crown."
                             </p>
                             
-                            <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
-                                <img id="closing-artwork" src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover object-top sepia-[0.12]">
+                            <!-- FIX: image3 itu potret 3:4 lengkap dengan banner. Di lingkaran, di-zoom + digeser
+                                 supaya yang kelihatan wajah pasangan, bukan banner/kepotong sembarangan. -->
+                            <div class="portrait-frame h-[30%] aspect-square rounded-full overflow-hidden shrink-0">
+                                <img id="closing-artwork" src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover" style="object-position: 50% 32%; transform: scale(1.3); transform-origin: 55% 40%;">
                             </div>
 
                             <p class="font-garamond text-burgundy text-[12px] sm:text-[13.5px]" data-i18n="close_thanks">
@@ -907,8 +929,6 @@
 
         // ============================================================
         // Real-time Finger Drag-to-Flip with Snap-Back if incomplete
-        // FIX 2: arah drag (maju/mundur) ditentukan dari gerakan jari,
-        // bukan dari sheet mana yang disentuh.
         // ============================================================
         let drag = null;
 
@@ -942,15 +962,12 @@
 
                 if (drag.axis === 'x') {
                     if (dx < 0 && currentPage < totalPages) {
-                        // geser kiri -> buka halaman berikutnya
                         drag.mode = 'forward';
                         drag.sheet = sheets[currentPage - 1];
                     } else if (dx > 0 && currentPage > 1) {
-                        // geser kanan -> balik ke halaman sebelumnya
                         drag.mode = 'backward';
                         drag.sheet = sheets[currentPage - 2];
                     } else {
-                        // arah ga valid (misal di cover geser ke kanan)
                         drag = null;
                         return;
                     }
@@ -1006,7 +1023,6 @@
                         isAnimating = false;
                     }, 920);
                 } else {
-                    // Incomplete drag stops and snaps back to 0deg
                     sheet.style.transform = 'rotateY(0deg)';
                     setTimeout(() => {
                         updateBookState();
@@ -1024,7 +1040,6 @@
                         isAnimating = false;
                     }, 920);
                 } else {
-                    // Incomplete drag stops and snaps back to -180deg
                     sheet.style.transform = 'rotateY(-180deg)';
                     setTimeout(() => {
                         updateBookState();
