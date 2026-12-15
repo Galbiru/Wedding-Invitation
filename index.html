@@ -1,879 +1,1010 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Steel & Roses — The Wedding Storybook of Ali & Tiara</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cinzelDeco: ['"Cinzel Decorative"', 'serif'],
-                        cinzel: ['"Cinzel"', 'serif'],
-                        garamond: ['"Cormorant Garamond"', 'serif'],
-                        pinyon: ['"Pinyon Script"', 'cursive'],
-                    },
-                    colors: {
-                        gold: '#d4af37',
-                        goldLight: '#f3e5ab',
-                        burgundy: '#4a1017',
-                        darkBurgundy: '#1a0507',
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        input, textarea, select {
-            user-select: text;
-            -webkit-user-select: text;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #090405;
-            background-image: 
-                radial-gradient(circle at 50% 20%, rgba(88, 17, 26, 0.25) 0%, transparent 60%),
-                radial-gradient(circle at 50% 80%, rgba(40, 10, 15, 0.3) 0%, transparent 60%),
-                radial-gradient(circle at center, #140709 0%, #050203 100%);
-            font-family: 'Cormorant Garamond', serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Steel &amp; Roses — Tiara &amp; Ali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #090607;
+      --bg-crimson-deep: #1b0b0f;
+      --paper-base: #f2e6d0;
+      --paper-dark: #dfd0b4;
+      --paper-edge: #c7b28e;
+      --ink-dark: #211512;
+      --ink-muted: #5b453b;
+      --rose-crimson: #7e1c26;
+      --rose-bright: #a62633;
+      --gold-accent: #b6914c;
+      --gold-soft: rgba(182, 145, 76, 0.35);
+      --flip-duration: 850ms;
+      --flip-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        /* 3D Scene Wrapper */
-        .book-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 2000px;
-            padding: 8px 12px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Book Box - Fixed 3:4 Portrait Proportion Matching Cover & Border Artwork */
-        .book {
-            position: relative;
-            width: min(94vw, calc((100dvh - 108px) * 0.72), 450px);
-            height: min(calc(100dvh - 108px), calc(94vw / 0.72), 625px);
-            transform-style: preserve-3d;
-            border-radius: 14px;
-            box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.85),
-                0 8px 20px rgba(0, 0, 0, 0.6);
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(126, 28, 38, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(182, 145, 76, 0.12), transparent 60%),
+        var(--bg-void);
+      color: var(--ink-dark);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+    }
 
-        /* Single Page Sheet Layering */
-        .sheet {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transform-origin: left center;
-            transition: transform 0.9s cubic-bezier(0.25, 1, 0.35, 1), z-index 0.3s;
-            pointer-events: none;
-            z-index: 1;
-        }
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 14px;
+    }
 
-        .sheet.active {
-            pointer-events: auto;
-        }
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+      color: #e8dcc6;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
 
-        .sheet.flipped {
-            transform: rotateY(-180deg);
-        }
+    .brand-tag {
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        /* Page Faces */
-        .page-face {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transform-style: preserve-3d;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 
-                inset 0 0 32px rgba(0, 0, 0, 0.16),
-                inset -4px 0 12px rgba(0, 0, 0, 0.08);
-        }
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(27, 11, 15, 0.82);
+      border: 1px solid var(--gold-soft);
+      color: #f2e6d0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
 
-        /* Paper & Border Asset Styling */
-        .parchment-bg {
-            background-image: url('paper-texture.jpg');
-            background-size: 100% 100%;
-            background-position: center;
-            background-color: #f2ead3;
-        }
+    .audio-btn:hover {
+      border-color: var(--gold-accent);
+      background: rgba(58, 17, 24, 0.9);
+    }
 
-        .page-border-roses {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('border-roses.png');
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            pointer-events: none;
-            z-index: 5;
-        }
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
 
-        /* Mathematically Safe Inner Zone Inside Rose & Filigree Border */
-        .safe-content {
-            position: absolute;
-            top: 13.5%;
-            bottom: 13.5%;
-            left: 13.5%;
-            right: 13.5%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            z-index: 10;
-            overflow: hidden;
-        }
+    /* Book Stage */
+    .book-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 450px;
+      max-height: 700px;
+      margin: 8px 0;
+      perspective: 1900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        /* Typography */
-        .chapter-title {
-            font-family: 'Cinzel', serif;
-            color: #4a1017;
-            font-weight: 700;
-            font-size: clamp(13px, 3.6vw, 17px);
-            line-height: 1.2;
-            letter-spacing: 0.03em;
-            text-align: center;
-        }
+    .book-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
 
-        .story-text {
-            font-family: 'Cormorant Garamond', serif;
-            color: #3d0d13;
-            font-weight: 500;
-            font-size: clamp(11.5px, 3vw, 14px);
-            line-height: 1.36;
-            text-align: left;
-        }
+    /* Individual Page Sheet */
+    .page-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 250, 240, 0.55), transparent 65%),
+        linear-gradient(155deg, var(--paper-base) 0%, var(--paper-dark) 78%, var(--paper-edge) 100%);
+      border: 1px solid rgba(182, 145, 76, 0.55);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 248, 231, 0.45),
+        inset -10px 0 22px rgba(59, 36, 20, 0.14);
+      overflow: hidden;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      will-change: transform, box-shadow;
+      touch-action: pan-y;
+    }
 
-        .dropcap {
-            font-family: 'Cinzel Decorative', serif;
-            float: left;
-            font-size: clamp(2.1rem, 6vw, 2.65rem);
-            line-height: 0.8;
-            padding-right: 6px;
-            padding-top: 2px;
-            color: #4a1017;
-            text-shadow: 1px 1px 0 rgba(212, 175, 55, 0.35);
-        }
+    .page-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(126, 28, 38, 0.24);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 3;
+    }
 
-        /* Portrait Frame */
-        .portrait-frame {
-            position: relative;
-            border: 2px solid #9c7a3c;
-            outline: 1px solid rgba(156, 122, 60, 0.45);
-            outline-offset: 2px;
-            background-color: #e8dec5;
-            box-shadow: 0 4px 12px rgba(42, 16, 12, 0.22);
-        }
+    /* Dynamic fold shadow & paper sheen during drag/flip */
+    .page-crease-shadow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 12;
+      background: linear-gradient(
+        90deg,
+        rgba(14, 7, 5, 0.45) 0%,
+        rgba(14, 7, 5, 0.14) 22%,
+        rgba(255, 248, 232, 0.24) 50%,
+        rgba(14, 7, 5, 0.25) 100%
+      );
+      transition: opacity 180ms ease;
+    }
 
-        /* Ribbon Page Pill */
-        .page-pill {
-            background: linear-gradient(90deg, rgba(196,170,120,0.45) 0%, #d4be92 18%, #e4d4b0 50%, #d4be92 82%, rgba(196,170,120,0.45) 100%);
-            border-top: 1px solid #9c7a3c;
-            border-bottom: 1px solid #9c7a3c;
-            color: #4a1017;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-        }
+    .page-sheet.is-animating {
+      transition: transform var(--flip-duration) var(--flip-ease), box-shadow var(--flip-duration) var(--flip-ease);
+    }
 
-        /* Page curl turning effect */
-        .page-curl {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, transparent 55%, rgba(180, 145, 75, 0.25) 72%, rgba(255,255,255,0.75) 100%);
-            border-bottom-right-radius: 14px;
-            cursor: pointer;
-            z-index: 20;
-            transition: width 0.25s ease, height 0.25s ease;
-        }
-        .page-curl:hover {
-            width: 52px;
-            height: 52px;
-        }
+    .page-sheet.is-fast-rewind {
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 340ms ease;
+    }
 
-        /* Dynamic shadow overlay on flip */
-        .sheet-shadow {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 15;
-            background: linear-gradient(to right, rgba(0,0,0,0.18), transparent 15%, transparent 85%, rgba(0,0,0,0.18));
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .sheet.flipped .sheet-shadow {
-            opacity: 0.12;
-        }
+    .page-sheet.flipped-out {
+      transform: rotateY(-108deg) translateX(-12px);
+      box-shadow: 18px 14px 36px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
 
-        .custom-scroll::-webkit-scrollbar {
-            width: 3px;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #58111A;
-            border-radius: 2px;
-        }
-    </style>
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 22px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(126, 28, 38, 0.35) transparent;
+    }
+
+    .page-inner.scrollable-top {
+      justify-content: flex-start;
+      padding-top: 26px;
+      padding-bottom: 30px;
+    }
+
+    .kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-crimson);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .page-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(19px, 4.8vw, 25px);
+      letter-spacing: 0.1em;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(36px, 9.5vw, 48px);
+      color: var(--rose-crimson);
+      line-height: 1.1;
+      margin: 4px 0 8px;
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 92px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+      margin: 10px auto 14px;
+    }
+
+    .story-copy {
+      font-size: clamp(15px, 3.8vw, 17px);
+      line-height: 1.62;
+      color: var(--ink-dark);
+      max-width: 370px;
+    }
+
+    .story-copy p + p {
+      margin-top: 10px;
+    }
+
+    .story-copy em {
+      color: var(--rose-crimson);
+      font-style: italic;
+    }
+
+    /* Visual Frames */
+    .emblem-frame {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 6px;
+      border: 1px solid rgba(182, 145, 76, 0.65);
+      background: rgba(255, 250, 240, 0.55);
+      box-shadow: 0 8px 20px rgba(33, 21, 18, 0.14);
+      margin: 6px auto 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .sketch-card {
+      width: 100%;
+      max-width: 315px;
+      max-height: 235px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(182, 145, 76, 0.7);
+      box-shadow: 0 10px 24px rgba(33, 21, 18, 0.2);
+      margin: 8px auto 14px;
+      background: #e6d6b8;
+    }
+
+    .sketch-card img {
+      width: 100%;
+      height: 100%;
+      max-height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .medallion-frame {
+      width: 182px;
+      height: 182px;
+      border-radius: 50%;
+      padding: 6px;
+      border: 2px solid var(--gold-accent);
+      background: rgba(255, 249, 236, 0.7);
+      box-shadow: 0 12px 28px rgba(33, 21, 18, 0.22);
+      margin: 8px auto 14px;
+      overflow: hidden;
+    }
+
+    .medallion-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .event-box {
+      width: 100%;
+      max-width: 350px;
+      background: rgba(255, 250, 240, 0.55);
+      border: 1px solid rgba(182, 145, 76, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .event-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--rose-crimson);
+      margin-bottom: 3px;
+    }
+
+    .event-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .event-value:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-group {
+      width: 100%;
+      max-width: 330px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(126, 28, 38, 0.32);
+      background: rgba(255, 252, 246, 0.85);
+      color: var(--ink-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rose-crimson);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-accent);
+      background: linear-gradient(135deg, var(--rose-bright), var(--rose-crimson));
+      color: #fbf3e4;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(126, 28, 38, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .action-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .rsvp-status {
+      margin-top: 8px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--rose-crimson);
+      min-height: 20px;
+    }
+
+    .drag-hint {
+      margin-top: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    /* Bottom Navigation Controls */
+    .bottom-nav {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(27, 11, 15, 0.85);
+      color: #f2e6d0;
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--gold-accent);
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: #e8dcc6;
+      text-align: center;
+    }
+  </style>
 </head>
-<body class="flex flex-col justify-between select-none">
-
-    <!-- Audio Elements -->
-    <audio id="bg-music" loop preload="auto" playsinline>
-        <source src="audio1.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="flip-sfx" preload="auto">
-        <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" type="audio/wav">
-    </audio>
-
-    <!-- Header Navigation -->
-    <header class="w-full h-12 bg-gradient-to-b from-[#120708] to-[#0a0304]/95 border-b border-burgundy/30 px-4 flex items-center justify-between text-white z-50 shrink-0">
-        <div class="flex items-center space-x-2">
-            <span class="text-gold text-base">♫</span>
-            <div class="flex flex-col">
-                <span class="text-[8px] text-gold/80 tracking-widest uppercase font-cinzel">Music Background</span>
-                <span class="text-[11px] text-gray-200 font-sans truncate max-w-[175px]">Coming Up Roses — Harry Styles</span>
-            </div>
-        </div>
-
-        <div class="flex items-center space-x-2.5">
-            <div id="eq-waves" class="flex space-x-0.5 items-end h-3.5 opacity-0 transition-opacity duration-300">
-                <span class="w-0.5 h-2 bg-gold animate-bounce"></span>
-                <span class="w-0.5 h-3.5 bg-gold animate-bounce" style="animation-delay: 0.15s"></span>
-                <span class="w-0.5 h-1.5 bg-gold animate-bounce" style="animation-delay: 0.3s"></span>
-                <span class="w-0.5 h-2.5 bg-gold animate-bounce" style="animation-delay: 0.45s"></span>
-            </div>
-            
-            <button id="music-toggle" aria-label="Toggle Music" class="w-7 h-7 rounded-full border border-gold/45 hover:bg-gold/15 text-gold transition duration-300 flex items-center justify-center">
-                <svg id="play-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <svg id="pause-icon" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-
-            <button id="lang-toggle" onclick="toggleLanguage()" class="text-[10px] border border-gold/40 hover:bg-gold/15 px-2 py-0.5 rounded text-gold font-sans tracking-wider transition">
-                <span id="lang-en" class="font-bold text-goldLight">EN</span> | <span id="lang-id" class="opacity-60">ID</span>
-            </button>
-        </div>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-tag">STEEL &amp; ROSES • TIARA &amp; ALI</div>
+      <button type="button" class="audio-btn" id="audioToggleBtn" aria-label="Toggle Music">
+        <span id="audioIcon">♪</span>
+        <span id="audioLabel">PLAY MUSIC</span>
+      </button>
     </header>
 
-    <!-- Main Full-Page Book Canvas -->
-    <main class="flex-1 w-full flex items-center justify-center relative z-30 overflow-hidden">
-        <div class="book-container">
-            <div id="book" class="book">
+    <audio id="bgMusic" src="./audio1.mp3" loop preload="metadata"></audio>
 
-                <!-- PAGE 1: COVER -->
-                <div class="sheet active" id="sheet-0" data-page="1">
-                    <div class="page-face border border-gold/30" style="background-image: url('cover.jpg'); background-size: 100% 100%; background-position: center;">
-                        <div class="w-full absolute bottom-[14.5%] left-0 right-0 flex justify-center z-20 px-6">
-                            <button onclick="nextPage()" class="w-[58%] max-w-[225px] transition duration-300 transform hover:scale-105 active:scale-95 cursor-pointer focus:outline-none">
-                                <img src="button-gold.png" alt="Open Storybook" class="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
-                            </button>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 2: CHAPTER I (The Princess) -->
-                <div class="sheet" id="sheet-1" data-page="2">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch1_title">Chapter I: The Princess</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <div class="portrait-frame h-[34%] aspect-[3/4] mx-auto my-1.5 rounded-sm overflow-hidden shrink-0">
-                                <img src="image1.jpeg" alt="The Princess" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
-                            </div>
-
-                            <div class="story-text space-y-1.5 my-auto" data-i18n="ch1_body">
-                                <p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p>
-                                <p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p>
-                                <p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 1 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 3: CHAPTER II (The Dark Knight) -->
-                <div class="sheet" id="sheet-2" data-page="3">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch2_title">Chapter II: The Dark Knight</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <div class="portrait-frame h-[33%] aspect-[3/4] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
-                                <img src="image2.jpeg" alt="The Dark Knight" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
-                            </div>
-
-                            <div class="story-text space-y-1 my-auto" data-i18n="ch2_body">
-                                <p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p>
-                                <p>He was no prince. He wore no crown. He sought no throne.</p>
-                                <p>Yet beneath his cold steel armor lay a heart capable of the deepest love.</p>
-                                <p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 2 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 4: CHAPTER III (The Meeting) -->
-                <div class="sheet" id="sheet-3" data-page="4">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch3_title">Chapter III: The Meeting</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <div class="portrait-frame h-[33%] aspect-[3/4] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
-                                <img src="image3.jpeg" alt="The Meeting" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
-                            </div>
-
-                            <div class="story-text space-y-1 my-auto" data-i18n="ch3_body">
-                                <p><span class="dropcap">F</span>ate works in mysterious ways. Beyond the castle walls, where shadows met the light, their paths crossed not by grand design, but by a quiet, unexpected twist of destiny.</p>
-                                <p>In that fleeting moment, the lonely knight found warmth he had never known, and the princess saw a gentle soul beneath the dark steel.</p>
-                                <p>Without hesitation, they chose to walk the same path—together.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 3 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 5: CHAPTER IV (Through Every Trial) -->
-                <div class="sheet" id="sheet-4" data-page="5">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="shrink-0">
-                                <h2 class="chapter-title" data-i18n="ch4_title">Chapter IV: Through Every Trial</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <div class="story-text space-y-1.5 mt-1" data-i18n="ch4_top">
-                                <p><span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.</p>
-                                <p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home.</p>
-                            </div>
-
-                            <div class="my-1 flex justify-center items-center h-[26%] shrink-0">
-                                <img src="chapter4-emblem.png" alt="Steel & Roses Emblem" class="h-full w-auto object-contain">
-                            </div>
-
-                            <div class="story-text" data-i18n="ch4_bottom">
-                                <p>And when the dust finally settled and they reached their destination, one truth remained: their greatest victory was each other—and so, they vowed to begin their forever.</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 4 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 6: THE WEDDING ANNOUNCEMENT -->
-                <div class="sheet" id="sheet-5" data-page="6">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content items-center text-center">
-                            <div class="shrink-0 w-full">
-                                <h2 class="chapter-title uppercase" data-i18n="ann_title">The Wedding Announcement</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <p class="text-[12px] sm:text-[13.5px] text-burgundy/90 font-garamond italic leading-snug" data-i18n="ann_intro">
-                                With grateful hearts and the blessing of our parents, we joyfully invite you to celebrate the marriage of
-                            </p>
-
-                            <div class="flex flex-col items-center">
-                                <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Tiara</h1>
-                                <span class="font-cinzel text-[#9c7a3c] text-xs tracking-widest block my-0.5">&amp;</span>
-                                <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Ali</h1>
-                            </div>
-
-                            <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
-                                <img src="image3.jpeg" alt="Tiara & Ali" class="w-full h-full object-cover object-top sepia-[0.12]">
-                            </div>
-
-                            <p class="text-[12px] sm:text-[13.5px] text-burgundy/90 font-garamond leading-snug" data-i18n="ann_outro">
-                                Together with our beloved families, we invite you to share in the beginning of our forever.
-                            </p>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 5 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 7: DATE & VENUE -->
-                <div class="sheet" id="sheet-6" data-page="7">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content items-center text-center">
-                            <div class="shrink-0 w-full">
-                                <h2 class="chapter-title uppercase" data-i18n="venue_title">Sacred Vows &amp; Celebration</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <div class="space-y-1 my-auto">
-                                <p class="font-cinzel text-burgundy text-xs sm:text-sm font-bold tracking-wide" data-i18n="venue_date">Saturday, 24 October 2026</p>
-                                <div class="text-xs sm:text-sm text-burgundy/90 font-garamond space-y-0.5">
-                                    <p data-i18n="venue_akad">Holy Matrimony: 09.00 AM – 11.00 AM</p>
-                                    <p data-i18n="venue_resepsi">Wedding Reception: 06.00 PM – 09.00 PM</p>
-                                </div>
-                            </div>
-
-                            <div class="w-14 h-[1px] bg-[#9c7a3c]/45 shrink-0"></div>
-
-                            <div class="my-auto">
-                                <p class="font-cinzel text-[#8c6b30] text-[10px] font-bold tracking-widest uppercase" data-i18n="venue_label">VENUE</p>
-                                <p class="font-garamond text-burgundy font-bold text-sm sm:text-base mt-0.5">The Grand Ballroom</p>
-                                <p class="font-garamond text-burgundy text-xs sm:text-sm">Royal Heritage Pavilion, Jakarta</p>
-                            </div>
-
-                            <div class="w-full space-y-2 my-auto">
-                                <a href="https://maps.google.com" target="_blank" class="block w-full py-2 bg-burgundy text-goldLight border border-[#9c7a3c] font-cinzel text-[10px] tracking-widest rounded shadow hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase" data-i18n="venue_map_btn">
-                                    ✦ View Location Map ✦
-                                </a>
-                                <p class="text-[11px] text-burgundy/80 font-garamond italic" data-i18n="venue_dress">Dress Code: Dark Romantic / Formal Elegance</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 6 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 8: RSVP & WELL WISHES -->
-                <div class="sheet" id="sheet-7" data-page="8">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content">
-                            <div class="text-center shrink-0">
-                                <h2 class="chapter-title" data-i18n="rsvp_title">RSVP &amp; Well Wishes</h2>
-                                <p class="text-[10px] text-burgundy/75 font-garamond italic" data-i18n="rsvp_sub">Kindly respond by October 10, 2026</p>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-1.5 text-left text-burgundy text-xs my-auto overflow-y-auto custom-scroll pr-0.5">
-                                <div>
-                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5" data-i18n="rsvp_name_lbl">Full Name</label>
-                                    <input type="text" id="rsvp-name" required placeholder="Enter your name..." class="w-full px-2 py-1 border border-[#9c7a3c]/60 rounded bg-white/60 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy text-xs">
-                                </div>
-                                <div>
-                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5" data-i18n="rsvp_att_lbl">Will you attend?</label>
-                                    <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-garamond font-semibold">
-                                        <label class="flex items-center space-x-1 cursor-pointer">
-                                            <input type="radio" name="attendance" value="Joyfully Attend" required class="accent-burgundy">
-                                            <span data-i18n="rsvp_yes">Joyfully Attend</span>
-                                        </label>
-                                        <label class="flex items-center space-x-1 cursor-pointer">
-                                            <input type="radio" name="attendance" value="Regretfully Decline" class="accent-burgundy">
-                                            <span data-i18n="rsvp_no">Regretfully Decline</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5" data-i18n="rsvp_guest_lbl">Number of Guests</label>
-                                    <select id="rsvp-guests" class="w-full px-2 py-1 border border-[#9c7a3c]/60 rounded bg-white/60 text-burgundy focus:outline-none focus:border-burgundy text-xs">
-                                        <option value="1">1 Person</option>
-                                        <option value="2">2 Persons</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5" data-i18n="rsvp_wish_lbl">Wishes for the Couple</label>
-                                    <textarea id="rsvp-wishes" required rows="2" placeholder="Leave your warm wishes..." class="w-full px-2 py-1 border border-[#9c7a3c]/60 rounded bg-white/60 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy resize-none text-xs"></textarea>
-                                </div>
-                                <button type="submit" class="w-full py-1.5 bg-burgundy text-goldLight border border-[#9c7a3c] font-cinzel text-[10px] tracking-widest rounded shadow hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase" data-i18n="rsvp_submit">
-                                    ✦ Send RSVP &amp; Wishes ✦
-                                </button>
-                            </form>
-
-                            <div class="flex flex-col items-center shrink-0 pt-1">
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 7 of 8</span>
-                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-curl" onclick="nextPage()"></div>
-                    </div>
-                </div>
-
-                <!-- PAGE 9: CLOSING (Forever Begins) -->
-                <div class="sheet" id="sheet-8" data-page="9">
-                    <div class="page-face parchment-bg">
-                        <div class="page-border-roses"></div>
-                        <div class="sheet-shadow"></div>
-                        
-                        <div class="safe-content items-center text-center">
-                            <div class="shrink-0 w-full">
-                                <h2 class="chapter-title" data-i18n="close_title">And So, Forever Begins...</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
-                            </div>
-
-                            <p class="font-garamond italic text-burgundy text-[12px] sm:text-[13.5px] leading-snug" data-i18n="close_quote">
-                                "For even in the darkest of kingdoms, love could shine brighter than any crown."
-                            </p>
-                            
-                            <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
-                                <img src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover object-top sepia-[0.12]">
-                            </div>
-
-                            <p class="font-garamond text-burgundy text-[12px] sm:text-[13.5px]" data-i18n="close_thanks">
-                                Thank you for being a part of our story.
-                            </p>
-
-                            <div>
-                                <p class="font-cinzel text-[9px] text-burgundy/75 uppercase tracking-widest" data-i18n="close_love">With Love,</p>
-                                <p class="font-pinyon text-burgundy text-3xl sm:text-4xl leading-none mt-0.5">Tiara &amp; Ali</p>
-                            </div>
-
-                            <div class="flex flex-col items-center shrink-0 space-y-1">
-                                <button onclick="goToCover()" class="text-[10px] font-cinzel font-bold text-burgundy hover:opacity-75 underline tracking-wider uppercase" data-i18n="close_back">
-                                    ✦ Back to Cover ✦
-                                </button>
-                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
-                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
-                                    <span>Page 8 of 8</span>
-                                    <span class="opacity-40 px-1">•</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+    <main class="book-stage" id="bookStage">
+      <div class="book-stack" id="bookStack">
+        <!-- Page 1: Cover -->
+        <section class="page-sheet" data-page="0">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner">
+            <div class="kicker">A Fairy-Tale Invitation</div>
+            <h1 class="script-title">Steel &amp; Roses</h1>
+            <div class="page-title">TIARA &amp; ALI</div>
+            <div class="divider"></div>
+            <div class="story-copy">
+              <p>Forged in quiet devotion and bloomed through every season, two worlds turn a new page together.</p>
+              <p><em>24 Oktober 2026 • Jakarta</em></p>
             </div>
-        </div>
+            <div class="drag-hint">DRAG PAGE OR USE BUTTONS BELOW</div>
+          </div>
+        </section>
+
+        <!-- Page 2: Chapter I -->
+        <section class="page-sheet" data-page="1">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner">
+            <div class="kicker">Chapter I</div>
+            <h2 class="page-title">THE QUIET BEGINNING</h2>
+            <div class="divider"></div>
+            <div class="story-copy">
+              <p>Before grand vows were spoken, there was a gentle spark—an unspoken familiarity that made crowded rooms feel quiet.</p>
+              <p>What began as a simple hello slowly settled into a steady warmth neither of us wanted to let go.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 3: Chapter II -->
+        <section class="page-sheet" data-page="2">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner">
+            <div class="kicker">Chapter II</div>
+            <h2 class="page-title">THE UNSPOKEN PROMISE</h2>
+            <div class="divider"></div>
+            <div class="story-copy">
+              <p>Through late conversations, shared laughter, and silent understanding, distance lost its weight.</p>
+              <p>Every small moment became a quiet promise that wherever tomorrow led, we would face it side by side.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 4: Chapter III (Emblem + Extended Misty Rainy Night Narrative) -->
+        <section class="page-sheet" data-page="3">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner scrollable-top">
+            <div class="kicker">Chapter III</div>
+            <h2 class="page-title">THE MEETING</h2>
+            <div class="emblem-frame">
+              <img src="./chapter4-emblem.png" alt="Steel and Roses Emblem" />
+            </div>
+            <div class="divider"></div>
+            <div class="story-copy">
+              <p>It happened on a misty rainy night, when silver drizzle veiled the city lamps and every cobblestone held a soft reflection of passing lights.</p>
+              <p>The damp chill lingered in the air, heavy with quiet longing, yet the moment our eyes met, the cold around us seemed to soften.</p>
+              <p>Beneath the veil of mist and falling rain, two paths crossed with a stillness that felt destined—like a chapter long awaited finally opening.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 5: Chapter IV (Swapped Couple Sketch: image3.jpeg) -->
+        <section class="page-sheet" data-page="4">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner scrollable-top">
+            <div class="kicker">Chapter IV</div>
+            <h2 class="page-title">THROUGH EVERY TRIAL</h2>
+            <div class="sketch-card">
+              <img src="./image3.jpeg" alt="Tiara and Ali Sketch Illustration" />
+            </div>
+            <div class="divider"></div>
+            <div class="story-copy">
+              <p>Not every road was smooth, nor every sky clear—yet steel held firm and roses kept their bloom through every shifting wind.</p>
+              <p>Every test only deepened our patience, turning uncertainty into a bond unshaken by time.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 6: The Wedding Announcement (New Medallion Asset: image4.jpg) -->
+        <section class="page-sheet" data-page="5">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner scrollable-top">
+            <div class="kicker">The Wedding Announcement</div>
+            <h2 class="script-title">Together Forever</h2>
+            <div class="medallion-frame">
+              <img src="./image4.jpg" alt="Knight and Princess Wedding Medallion" />
+            </div>
+            <div class="story-copy">
+              <p>With joy in our hearts, <strong>Tiara</strong> &amp; <strong>Ali</strong> invite you to witness the beginning of our forever.</p>
+            </div>
+            <div class="event-box">
+              <div class="event-label">DATE</div>
+              <div class="event-value">24 Oktober 2026</div>
+              <div class="event-label">VENUE</div>
+              <div class="event-value">The Grand Ballroom, Royal Heritage Pavilion, Jakarta</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 7: RSVP -->
+        <section class="page-sheet" data-page="6">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner scrollable-top">
+            <div class="kicker">Honor of Your Presence</div>
+            <h2 class="page-title">RSVP &amp; WISHES</h2>
+            <div class="divider"></div>
+            <form id="rsvpForm" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+              <div class="form-group">
+                <label for="guestName">YOUR NAME</label>
+                <input type="text" id="guestName" placeholder="Enter your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="guestAttendance">ATTENDANCE</label>
+                <select id="guestAttendance">
+                  <option value="Joyfully Attending">Joyfully Attending</option>
+                  <option value="Regretfully Unable to Attend">Regretfully Unable to Attend</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guestMessage">PRAYERS &amp; WISHES</label>
+                <textarea id="guestMessage" rows="2" placeholder="Write a warm note for Tiara &amp; Ali..."></textarea>
+              </div>
+              <button type="submit" class="action-btn">SEND RSVP</button>
+              <div class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Page 8: The End -->
+        <section class="page-sheet" data-page="7">
+          <div class="page-crease-shadow"></div>
+          <div class="page-inner">
+            <div class="kicker">The End</div>
+            <h2 class="page-title">AND SO, FOREVER BEGINS...</h2>
+            <div class="sketch-card" id="page8ArtworkContainer">
+              <!-- Ready to swap to custom Page 8 sunset/castle finale illustration once generated -->
+              <img id="page8Artwork" src="./image3.jpeg" alt="Forever Begins Finale Illustration" />
+            </div>
+            <div class="story-copy">
+              <p>Thank you for being a part of our story.</p>
+              <p class="script-title" style="font-size: 34px; margin-top: 6px;">With Love, Tiara &amp; Ali</p>
+            </div>
+            <button type="button" class="action-btn" id="backToCoverBtn" style="margin-top: 12px;">
+              BACK TO COVER
+            </button>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <footer class="w-full h-12 bg-gradient-to-t from-[#0a0304] to-[#120708] border-t border-burgundy/30 px-5 flex items-center justify-between text-gold/75 z-40 shrink-0">
-        <button onclick="prevPage()" class="px-2 py-1 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
-            <span>◀</span> <span data-i18n="nav_prev">Previous</span>
-        </button>
-        <div id="bottom-pagination" class="text-[10px] font-cinzel tracking-widest text-gray-300">
-            Cover
-        </div>
-        <button onclick="nextPage()" class="px-2 py-1 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
-            <span data-i18n="nav_next">Next</span> <span>▶</span>
-        </button>
-    </footer>
+    <nav class="bottom-nav" aria-label="Book Navigation">
+      <button type="button" class="nav-btn" id="prevBtn">← PREVIOUS</button>
+      <div class="page-indicator" id="pageIndicator">PAGE 1 OF 8</div>
+      <button type="button" class="nav-btn" id="nextBtn">NEXT →</button>
+    </nav>
+  </div>
 
-    <!-- Fluid Single-Page 3D Flip & Bilingual Engine -->
-    <script>
-        let currentPage = 1;
-        let currentLang = 'en';
-        const totalPages = 9;
-        const sheets = document.querySelectorAll('.sheet');
-        const bottomPagination = document.getElementById('bottom-pagination');
-        const bgMusic = document.getElementById('bg-music');
-        const flipSfx = document.getElementById('flip-sfx');
-        const musicToggle = document.getElementById('music-toggle');
-        const playIcon = document.getElementById('play-icon');
-        const pauseIcon = document.getElementById('pause-icon');
-        const eqWaves = document.getElementById('eq-waves');
+  <script>
+    (function () {
+      const sheets = Array.from(document.querySelectorAll('.page-sheet'));
+      const totalPages = sheets.length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const backToCoverBtn = document.getElementById('backToCoverBtn');
 
-        let isMusicPlaying = false;
+      // Audio setup
+      const bgMusic = document.getElementById('bgMusic');
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const audioLabel = document.getElementById('audioLabel');
+      const audioIcon = document.getElementById('audioIcon');
+      let isPlaying = false;
 
-        const translations = {
-            en: {
-                ch1_title: "Chapter I: The Princess",
-                ch1_body: `<p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p><p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p><p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>`,
-                ch2_title: "Chapter II: The Dark Knight",
-                ch2_body: `<p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p><p>He was no prince. He wore no crown. He sought no throne.</p><p>Yet beneath his cold steel armor lay a heart capable of the deepest love.</p><p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>`,
-                ch3_title: "Chapter III: The Meeting",
-                ch3_body: `<p><span class="dropcap">F</span>ate works in mysterious ways. Beyond the castle walls, where shadows met the light, their paths crossed not by grand design, but by a quiet, unexpected twist of destiny.</p><p>In that fleeting moment, the lonely knight found warmth he had never known, and the princess saw a gentle soul beneath the dark steel.</p><p>Without hesitation, they chose to walk the same path—together.</p>`,
-                ch4_title: "Chapter IV: Through Every Trial",
-                ch4_top: `<p><span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.</p><p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home.</p>`,
-                ch4_bottom: `<p>And when the dust finally settled and they reached their destination, one truth remained: their greatest victory was each other—and so, they vowed to begin their forever.</p>`,
-                ann_title: "The Wedding Announcement",
-                ann_intro: "With grateful hearts and the blessing of our parents, we joyfully invite you to celebrate the marriage of",
-                ann_outro: "Together with our beloved families, we invite you to share in the beginning of our forever.",
-                venue_title: "Sacred Vows & Celebration",
-                venue_date: "Saturday, 24 October 2026",
-                venue_akad: "Holy Matrimony: 09.00 AM – 11.00 AM",
-                venue_resepsi: "Wedding Reception: 06.00 PM – 09.00 PM",
-                venue_label: "VENUE",
-                venue_map_btn: "✦ View Location Map ✦",
-                venue_dress: "Dress Code: Dark Romantic / Formal Elegance",
-                rsvp_title: "RSVP & Well Wishes",
-                rsvp_sub: "Kindly respond by October 10, 2026",
-                rsvp_name_lbl: "Full Name",
-                rsvp_att_lbl: "Will you attend?",
-                rsvp_yes: "Joyfully Attend",
-                rsvp_no: "Regretfully Decline",
-                rsvp_guest_lbl: "Number of Guests",
-                rsvp_wish_lbl: "Wishes for the Couple",
-                rsvp_submit: "✦ Send RSVP & Wishes ✦",
-                close_title: "And So, Forever Begins...",
-                close_quote: `"For even in the darkest of kingdoms, love could shine brighter than any crown."`,
-                close_thanks: "Thank you for being a part of our story.",
-                close_love: "With Love,",
-                close_back: "✦ Back to Cover ✦",
-                nav_prev: "Previous",
-                nav_next: "Next"
-            },
-            id: {
-                ch1_title: "Bab I: Sang Putri",
-                ch1_body: `<p><span class="dropcap">D</span>ahulu kala, di sebuah kerajaan yang jauh, hiduplah seorang putri cantik yang dengan sabar menanti kedatangan cinta sejatinya.</p><p>Namanya adalah <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p><p>Dengan hati penuh impian, ia bertanya-tanya kapan cinta yang ditakdirkan untuknya akan datang menjemput.</p>`,
-                ch2_title: "Bab II: Ksatria Kegelapan",
-                ch2_body: `<p><span class="dropcap">J</span>auh di luar gerbang kerajaan, seorang ksatria berkelana menembus bayangan, berbalut zirah baja hitam Gotik dengan pedang yang ditempa dari ribuan pertempuran.</p><p>Ia bukanlah pangeran. Ia tak bermahkota. Ia tak mencari takhta.</p><p>Namun di balik dinginnya baja itu, tersimpan hati yang mampu mencintai begitu dalam.</p><p>Namanya adalah <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>`,
-                ch3_title: "Bab III: Pertemuan",
-                ch3_body: `<p><span class="dropcap">T</span>akdir bekerja dengan cara yang misterius. Di luar dinding kastil, tempat bayangan bertemu cahaya, jalan mereka bersilangan bukan karena rencana megah, melainkan keajaiban takdir yang tenang.</p><p>Dalam sekejap itu, sang ksatria menemukan kehangatan yang belum pernah ia kenal, dan sang putri melihat jiwa lembut di balik baja gelap.</p><p>Tanpa ragu, mereka memilih melangkah di jalan yang sama—bersama.</p>`,
-                ch4_title: "Bab IV: Melewati Setiap Ujian",
-                ch4_top: `<p><span class="dropcap">J</span>alan di hadapan mereka bukannya tanpa badai. Rintangan menghadang, namun ikatan mereka justru semakin kuat.</p><p>Di setiap cobaan, Ali berdiri tegak di garda terdepan melindunginya, sementara keyakinan dan doa Tiara menjadi cahaya yang menuntunnya pulang.</p>`,
-                ch4_bottom: `<p>Dan saat badai akhirnya mereda, satu kebenaran tetap tinggal: kemenangan terbesar mereka adalah memiliki satu sama lain—dan mereka pun berjanji memulai selamanya.</p>`,
-                ann_title: "Undangan Pernikahan",
-                ann_intro: "Dengan penuh rasa syukur dan memohon restu kedua orang tua, kami mengundang Anda untuk merayakan pernikahan",
-                ann_outro: "Bersama keluarga besar kami, kami mengundang Anda menjadi saksi awal kisah selamanya kami.",
-                venue_title: "Akad & Resepsi Pernikahan",
-                venue_date: "Sabtu, 24 Oktober 2026",
-                venue_akad: "Akad Nikah: 09.00 – 11.00 WIB",
-                venue_resepsi: "Resepsi Pernikahan: 18.00 – 21.00 WIB",
-                venue_label: "LOKASI ACARA",
-                venue_map_btn: "✦ Lihat Peta Lokasi ✦",
-                venue_dress: "Busana: Dark Romantic / Formal Elegan",
-                rsvp_title: "Konfirmasi & Doa Restu",
-                rsvp_sub: "Mohon konfirmasi sebelum 10 Oktober 2026",
-                rsvp_name_lbl: "Nama Lengkap",
-                rsvp_att_lbl: "Apakah Anda akan hadir?",
-                rsvp_yes: "Hadir",
-                rsvp_no: "Berhalangan Hadir",
-                rsvp_guest_lbl: "Jumlah Tamu",
-                rsvp_wish_lbl: "Ucapan & Doa untuk Mempelai",
-                rsvp_submit: "✦ Kirim Konfirmasi & Doa ✦",
-                close_title: "Dan Selamanya Pun Dimulai...",
-                close_quote: `"Sebab bahkan di kerajaan tergelap sekalipun, cinta mampu bersinar lebih terang dari mahkota mana pun."`,
-                close_thanks: "Terima kasih telah menjadi bagian dari kisah kami.",
-                close_love: "Dengan Cinta,",
-                close_back: "✦ Kembali ke Sampul ✦",
-                nav_prev: "Sebelumnya",
-                nav_next: "Lanjut"
-            }
-        };
+      function updateAudioUI() {
+        audioLabel.textContent = isPlaying ? 'PAUSE MUSIC' : 'PLAY MUSIC';
+        audioIcon.textContent = isPlaying ? '❚❚' : '♪';
+      }
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'id' : 'en';
-            document.getElementById('lang-en').className = currentLang === 'en' ? 'font-bold text-goldLight' : 'opacity-60';
-            document.getElementById('lang-id').className = currentLang === 'id' ? 'font-bold text-goldLight' : 'opacity-60';
+      async function toggleMusic() {
+        if (!bgMusic) return;
+        try {
+          if (!isPlaying) {
+            await bgMusic.play();
+            isPlaying = true;
+          } else {
+            bgMusic.pause();
+            isPlaying = false;
+          }
+          updateAudioUI();
+        } catch (err) {
+          console.warn('Audio playback blocked or pending interaction:', err);
+        }
+      }
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) {
-                    el.innerHTML = translations[currentLang][key];
-                }
-            });
+      audioToggleBtn.addEventListener('click', toggleMusic);
+
+      // Gentle first-touch audio unlock if not yet playing
+      document.addEventListener('pointerdown', function unlockOnce() {
+        if (!isPlaying && bgMusic && bgMusic.paused) {
+          bgMusic.play().then(() => {
+            isPlaying = true;
+            updateAudioUI();
+          }).catch(() => {});
+        }
+        document.removeEventListener('pointerdown', unlockOnce);
+      }, { passive: true });
+
+      // Book state: currentIndex is the top visible page (0 to totalPages - 1)
+      let currentIndex = 0;
+      let isAnimating = false;
+
+      function syncZIndexAndControls() {
+        sheets.forEach((sheet, idx) => {
+          // Pages before currentIndex are flipped to the left; pages >= currentIndex sit in stack
+          sheet.style.zIndex = totalPages - idx;
+          if (idx < currentIndex) {
+            sheet.classList.add('flipped-out');
+          } else {
+            sheet.classList.remove('flipped-out');
+          }
+        });
+
+        pageIndicator.textContent = `PAGE ${currentIndex + 1} OF ${totalPages}`;
+        prevBtn.disabled = isAnimating || currentIndex === 0;
+        nextBtn.disabled = isAnimating || currentIndex === totalPages - 1;
+      }
+
+      function clearInlineDragStyles(sheet) {
+        sheet.style.transform = '';
+        sheet.style.boxShadow = '';
+        const shadow = sheet.querySelector('.page-crease-shadow');
+        if (shadow) {
+          shadow.style.opacity = '0';
+          shadow.style.background = '';
+        }
+      }
+
+      function flipToPage(targetIndex, durationMs = 850, fastRewind = false) {
+        if (isAnimating) return;
+        const clampedTarget = Math.max(0, Math.min(totalPages - 1, targetIndex));
+        if (clampedTarget === currentIndex) return;
+
+        isAnimating = true;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+
+        const movingForward = clampedTarget > currentIndex;
+        const activeSheet = movingForward ? sheets[currentIndex] : sheets[clampedTarget];
+        const animClass = fastRewind ? 'is-fast-rewind' : 'is-animating';
+
+        activeSheet.classList.remove('is-animating', 'is-fast-rewind');
+        void activeSheet.offsetWidth;
+        activeSheet.classList.add(animClass);
+
+        const shadow = activeSheet.querySelector('.page-crease-shadow');
+        if (shadow) shadow.style.opacity = '0.75';
+
+        if (movingForward) {
+          activeSheet.style.transform = 'rotateY(-108deg) translateX(-12px)';
+          activeSheet.style.boxShadow = '18px 14px 36px rgba(0, 0, 0, 0.65)';
+        } else {
+          activeSheet.classList.remove('flipped-out');
+          activeSheet.style.transform = 'rotateY(-108deg) translateX(-12px)';
+          void activeSheet.offsetWidth;
+          activeSheet.style.transform = 'rotateY(0deg) translateX(0px)';
+          activeSheet.style.boxShadow = '';
         }
 
-        musicToggle.addEventListener('click', toggleMusic);
+        setTimeout(() => {
+          activeSheet.classList.remove(animClass);
+          clearInlineDragStyles(activeSheet);
+          currentIndex = clampedTarget;
+          isAnimating = false;
+          syncZIndexAndControls();
+        }, durationMs + 30);
+      }
 
-        function playMusic() {
-            bgMusic.play().then(() => {
-                isMusicPlaying = true;
-                playIcon.classList.add('hidden');
-                pauseIcon.classList.remove('hidden');
-                eqWaves.classList.remove('opacity-0');
-            }).catch(err => {
-                console.log("Audio unlock required:", err);
-            });
+      function goNext() {
+        if (currentIndex < totalPages - 1) {
+          flipToPage(currentIndex + 1, 850, false);
+        }
+      }
+
+      function goPrev() {
+        if (currentIndex > 0) {
+          flipToPage(currentIndex - 1, 850, false);
+        }
+      }
+
+      prevBtn.addEventListener('click', goPrev);
+      nextBtn.addEventListener('click', goNext);
+
+      // Cascade rewind animation from current page back to cover (Page 0)
+      function rewindToCover() {
+        if (isAnimating || currentIndex === 0) return;
+        isAnimating = true;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+
+        const stepDelay = 130;
+        const stepDuration = 340;
+        let idx = currentIndex - 1;
+
+        function stepBack() {
+          if (idx < 0) {
+            currentIndex = 0;
+            isAnimating = false;
+            syncZIndexAndControls();
+            return;
+          }
+
+          const sheet = sheets[idx];
+          const shadow = sheet.querySelector('.page-crease-shadow');
+          sheet.classList.remove('is-animating', 'flipped-out');
+          sheet.style.transform = 'rotateY(-104deg) translateX(-10px)';
+          void sheet.offsetWidth;
+          sheet.classList.add('is-fast-rewind');
+          sheet.style.transform = 'rotateY(0deg) translateX(0px)';
+          if (shadow) shadow.style.opacity = '0.45';
+
+          currentIndex = idx;
+          pageIndicator.textContent = `PAGE ${currentIndex + 1} OF ${totalPages}`;
+
+          setTimeout(() => {
+            sheet.classList.remove('is-fast-rewind');
+            clearInlineDragStyles(sheet);
+          }, stepDuration);
+
+          idx -= 1;
+          if (idx >= 0) {
+            setTimeout(stepBack, stepDelay);
+          } else {
+            setTimeout(() => {
+              currentIndex = 0;
+              isAnimating = false;
+              syncZIndexAndControls();
+            }, stepDuration);
+          }
         }
 
-        function toggleMusic() {
-            if (isMusicPlaying) {
-                bgMusic.pause();
-                isMusicPlaying = false;
-                playIcon.classList.remove('hidden');
-                pauseIcon.classList.add('hidden');
-                eqWaves.classList.add('opacity-0');
-            } else {
-                playMusic();
-            }
+        stepBack();
+      }
+
+      backToCoverBtn.addEventListener('click', rewindToCover);
+
+      // Real-time Drag-to-Flip attached to finger/pointer
+      let dragState = null;
+
+      sheets.forEach((sheet, idx) => {
+        sheet.addEventListener('pointerdown', (e) => {
+          if (isAnimating) return;
+          // Ignore drags starting on interactive controls or inputs
+          if (e.target.closest('button, input, select, textarea, a, label')) return;
+
+          const rect = sheet.getBoundingClientRect();
+          const width = rect.width || 360;
+
+          // Determine if dragging current page forward (right-to-left)
+          // or dragging previous flipped page backward (left-to-right)
+          let mode = null;
+          if (idx === currentIndex && currentIndex < totalPages - 1) {
+            mode = 'forward';
+          } else if (idx === currentIndex - 1 && currentIndex > 0) {
+            mode = 'backward';
+          }
+
+          if (!mode) return;
+
+          dragState = {
+            sheet,
+            idx,
+            mode,
+            startX: e.clientX,
+            startY: e.clientY,
+            width,
+            lockedAxis: null, // 'x' or 'y'
+            progress: 0
+          };
+        });
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragState || isAnimating) return;
+
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+
+        if (!dragState.lockedAxis) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          dragState.lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
         }
 
-        function playFlipSound() {
-            flipSfx.currentTime = 0;
-            flipSfx.volume = 0.45;
-            flipSfx.play().catch(() => {});
+        // Let vertical scrolling happen naturally inside page-inner
+        if (dragState.lockedAxis === 'y') return;
+
+        const { sheet, mode, width } = dragState;
+        const shadow = sheet.querySelector('.page-crease-shadow');
+
+        if (mode === 'forward') {
+          // Pull left (negative dx) flips page from 0 to 1
+          const rawProgress = Math.max(0, Math.min(1, -dx / (width * 0.72)));
+          dragState.progress = rawProgress;
+          const angle = -rawProgress * 108;
+          const shiftX = -rawProgress * 12;
+          sheet.classList.remove('flipped-out', 'is-animating');
+          sheet.style.transform = `rotateY(${angle.toFixed(2)}deg) translateX(${shiftX.toFixed(1)}px)`;
+          sheet.style.boxShadow = `${(rawProgress * 18).toFixed(1)}px ${(rawProgress * 14).toFixed(1)}px 36px rgba(0,0,0,${(0.2 + rawProgress * 0.45).toFixed(2)})`;
+          if (shadow) {
+            shadow.style.opacity = (rawProgress * 0.85).toFixed(2);
+          }
+        } else if (mode === 'backward') {
+          // Pull right (positive dx) un-flips previous page from 1 back to 0
+          const rawProgress = Math.max(0, Math.min(1, dx / (width * 0.72)));
+          dragState.progress = rawProgress;
+          const angle = -(1 - rawProgress) * 108;
+          const shiftX = -(1 - rawProgress) * 12;
+          sheet.classList.remove('flipped-out', 'is-animating');
+          sheet.style.transform = `rotateY(${angle.toFixed(2)}deg) translateX(${shiftX.toFixed(1)}px)`;
+          if (shadow) {
+            shadow.style.opacity = ((1 - rawProgress) * 0.75).toFixed(2);
+          }
+        }
+      }, { passive: true });
+
+      function finishDrag() {
+        if (!dragState) return;
+        const { sheet, mode, progress } = dragState;
+        dragState = null;
+
+        if (progress === 0) {
+          clearInlineDragStyles(sheet);
+          syncZIndexAndControls();
+          return;
         }
 
-        function updateBookState() {
-            if (currentPage === 1) {
-                bottomPagination.textContent = "Cover";
-            } else {
-                bottomPagination.textContent = `Page ${currentPage - 1} of 8`;
-            }
+        const threshold = 0.36;
+        isAnimating = true;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
 
-            sheets.forEach((sheet) => {
-                const sheetPage = parseInt(sheet.getAttribute('data-page'));
-                
-                if (sheetPage < currentPage) {
-                    sheet.classList.add('flipped');
-                    sheet.classList.remove('active');
-                    sheet.style.zIndex = sheetPage;
-                } else if (sheetPage === currentPage) {
-                    sheet.classList.remove('flipped');
-                    sheet.classList.add('active');
-                    sheet.style.zIndex = totalPages;
-                } else {
-                    sheet.classList.remove('flipped');
-                    sheet.classList.remove('active');
-                    sheet.style.zIndex = totalPages - sheetPage;
-                }
-            });
+        sheet.classList.add('is-animating');
+        const shadow = sheet.querySelector('.page-crease-shadow');
+
+        if (mode === 'forward') {
+          if (progress >= threshold) {
+            sheet.style.transform = 'rotateY(-108deg) translateX(-12px)';
+            sheet.style.boxShadow = '18px 14px 36px rgba(0, 0, 0, 0.65)';
+            if (shadow) shadow.style.opacity = '0.75';
+            setTimeout(() => {
+              sheet.classList.remove('is-animating');
+              clearInlineDragStyles(sheet);
+              currentIndex += 1;
+              isAnimating = false;
+              syncZIndexAndControls();
+            }, 460);
+          } else {
+            // Snap back if incomplete
+            sheet.style.transform = 'rotateY(0deg) translateX(0px)';
+            sheet.style.boxShadow = '';
+            if (shadow) shadow.style.opacity = '0';
+            setTimeout(() => {
+              sheet.classList.remove('is-animating');
+              clearInlineDragStyles(sheet);
+              isAnimating = false;
+              syncZIndexAndControls();
+            }, 420);
+          }
+        } else if (mode === 'backward') {
+          if (progress >= threshold) {
+            sheet.style.transform = 'rotateY(0deg) translateX(0px)';
+            sheet.style.boxShadow = '';
+            if (shadow) shadow.style.opacity = '0';
+            setTimeout(() => {
+              sheet.classList.remove('is-animating');
+              clearInlineDragStyles(sheet);
+              currentIndex -= 1;
+              isAnimating = false;
+              syncZIndexAndControls();
+            }, 460);
+          } else {
+            // Snap back to flipped state if incomplete
+            sheet.style.transform = 'rotateY(-108deg) translateX(-12px)';
+            sheet.style.boxShadow = '18px 14px 36px rgba(0, 0, 0, 0.65)';
+            if (shadow) shadow.style.opacity = '0.75';
+            setTimeout(() => {
+              sheet.classList.remove('is-animating');
+              clearInlineDragStyles(sheet);
+              isAnimating = false;
+              syncZIndexAndControls();
+            }, 420);
+          }
         }
+      }
 
-        function nextPage() {
-            if (!isMusicPlaying) {
-                playMusic();
-            }
-            if (currentPage < totalPages) {
-                playFlipSound();
-                currentPage++;
-                updateBookState();
-            }
-        }
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', finishDrag);
 
-        function prevPage() {
-            if (currentPage > 1) {
-                playFlipSound();
-                currentPage--;
-                updateBookState();
-            }
-        }
+      // Simple RSVP feedback handler
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpStatus = document.getElementById('rsvpStatus');
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('guestName');
+          const attendanceSelect = document.getElementById('guestAttendance');
+          const guestName = (nameInput && nameInput.value.trim()) || 'Guest';
+          const statusText = attendanceSelect ? attendanceSelect.value : 'Confirmed';
+          rsvpStatus.textContent = `Thank you, ${guestName}. Recorded: ${statusText}.`;
+          rsvpForm.reset();
+        });
+      }
 
-        function goToCover() {
-            playFlipSound();
-            currentPage = 1;
-            updateBookState();
-        }
-
-        // Swipe Gestures
-        let startX = 0;
-        let endX = 0;
-
-        document.addEventListener('touchstart', e => {
-            startX = e.touches[0].clientX;
-        }, { passive: true });
-
-        document.addEventListener('touchend', e => {
-            endX = e.changedTouches[0].clientX;
-            const threshold = 55;
-            if (startX - endX > threshold) {
-                nextPage();
-            } else if (endX - startX > threshold) {
-                prevPage();
-            }
-        }, { passive: true });
-
-        // RSVP Handler
-        function handleRSVP(e) {
-            e.preventDefault();
-            const name = document.getElementById('rsvp-name').value;
-            const attendance = document.querySelector('input[name="attendance"]:checked').value;
-            const guests = document.getElementById('rsvp-guests').value;
-
-            alert(`Terima kasih, ${name}!\nKehadiran: ${attendance} (${guests} orang)\nUcapan Anda telah terkirim.`);
-            document.getElementById('rsvp-form').reset();
-            nextPage();
-        }
-
-        updateBookState();
-    </script>
+      syncZIndexAndControls();
+    })();
+  </script>
 </body>
 </html>
