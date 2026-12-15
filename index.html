@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@
                     colors: {
                         gold: '#d4af37',
                         goldLight: '#f3e5ab',
-                        burgundy: '#58111A',
+                        burgundy: '#4a1017',
                         darkBurgundy: '#1a0507',
                     }
                 }
@@ -49,9 +49,9 @@
             overflow: hidden;
             background-color: #0b0506;
             background-image: 
-                radial-gradient(circle at 50% 20%, rgba(88, 17, 26, 0.2) 0%, transparent 60%),
-                radial-gradient(circle at 50% 80%, rgba(40, 10, 15, 0.25) 0%, transparent 60%),
-                radial-gradient(circle at center, #120608 0%, #050203 100%);
+                radial-gradient(circle at 50% 20%, rgba(88, 17, 26, 0.22) 0%, transparent 60%),
+                radial-gradient(circle at 50% 80%, rgba(40, 10, 15, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at center, #140709 0%, #050203 100%);
             font-family: 'Cormorant Garamond', serif;
         }
 
@@ -64,7 +64,7 @@
             align-items: center;
             justify-content: center;
             perspective: 2000px;
-            padding: 12px md:padding: 24px;
+            padding: 10px 14px;
         }
 
         /* Book Box - Single Page Portrait */
@@ -72,13 +72,13 @@
             position: relative;
             width: 100%;
             height: 100%;
-            max-width: 500px;
-            max-height: 760px;
+            max-width: 440px;
+            max-height: 730px;
             transform-style: preserve-3d;
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.75),
-                0 10px 20px rgba(0, 0, 0, 0.5);
+                0 25px 60px rgba(0, 0, 0, 0.8),
+                0 10px 20px rgba(0, 0, 0, 0.55);
         }
 
         /* Single Page Sheet Layering */
@@ -99,7 +99,7 @@
             pointer-events: auto;
         }
 
-        /* Page Faces with hardware acceleration */
+        /* Page Faces */
         .page-face {
             position: absolute;
             width: 100%;
@@ -109,11 +109,11 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             transform-style: preserve-3d;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
             box-shadow: 
-                inset 0 0 40px rgba(0, 0, 0, 0.15),
-                inset -5px 0 15px rgba(0, 0, 0, 0.08);
+                inset 0 0 36px rgba(0, 0, 0, 0.16),
+                inset -4px 0 12px rgba(0, 0, 0, 0.08);
         }
 
         /* Page Flip Turn */
@@ -126,7 +126,7 @@
             background-image: url('paper-texture.jpg');
             background-size: cover;
             background-position: center;
-            background-color: #f3ebd5;
+            background-color: #f2ead3;
         }
 
         .page-border-roses {
@@ -139,16 +139,35 @@
             z-index: 5;
         }
 
+        /* Portrait Frame matching Gothic Storybook Mockup */
+        .portrait-frame {
+            position: relative;
+            border: 2px solid #9c7a3c;
+            outline: 1px solid rgba(156, 122, 60, 0.45);
+            outline-offset: 2px;
+            background-color: #e8dec5;
+            box-shadow: 0 4px 12px rgba(42, 16, 12, 0.22);
+        }
+
         /* Dropcap styling */
         .dropcap {
             font-family: 'Cinzel Decorative', serif;
             float: left;
-            font-size: 3.1rem;
+            font-size: 2.6rem;
             line-height: 0.82;
-            padding-right: 7px;
+            padding-right: 6px;
             padding-top: 2px;
-            color: #58111A;
-            text-shadow: 1px 1px 1px rgba(212, 175, 55, 0.35);
+            color: #4a1017;
+            text-shadow: 1px 1px 0 rgba(212, 175, 55, 0.35);
+        }
+
+        /* Ribbon Page Pill */
+        .page-pill {
+            background: linear-gradient(90deg, rgba(196,170,120,0.4) 0%, #d4be92 18%, #e4d4b0 50%, #d4be92 82%, rgba(196,170,120,0.4) 100%);
+            border-top: 1px solid #9c7a3c;
+            border-bottom: 1px solid #9c7a3c;
+            color: #4a1017;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
         /* Page curl turning effect */
@@ -156,18 +175,17 @@
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, transparent 55%, rgba(212, 175, 55, 0.25) 70%, rgba(255,255,255,0.7) 100%);
-            border-bottom-right-radius: 12px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, transparent 55%, rgba(180, 145, 75, 0.25) 72%, rgba(255,255,255,0.75) 100%);
+            border-bottom-right-radius: 14px;
             cursor: pointer;
             z-index: 20;
-            transition: width 0.3s ease, height 0.3s ease;
+            transition: width 0.25s ease, height 0.25s ease;
         }
         .page-curl:hover {
-            width: 68px;
-            height: 68px;
-            background: linear-gradient(135deg, transparent 45%, rgba(212, 175, 55, 0.35) 60%, #fff 100%);
+            width: 58px;
+            height: 58px;
         }
 
         /* Dynamic shadow overlay on flip */
@@ -189,7 +207,7 @@
 
         /* Scrollbar for Wishes */
         .custom-scroll::-webkit-scrollbar {
-            width: 4px;
+            width: 3px;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
             background: #58111A;
@@ -200,7 +218,7 @@
 <body class="flex flex-col justify-between select-none">
 
     <!-- Audio Elements -->
-    <audio id="bg-music" loop preload="auto">
+    <audio id="bg-music" loop preload="auto" playsinline>
         <source src="audio1.mp3" type="audio/mpeg">
     </audio>
     <audio id="flip-sfx" preload="auto">
@@ -208,16 +226,16 @@
     </audio>
 
     <!-- Header Navigation -->
-    <header class="w-full h-14 bg-gradient-to-b from-[#120708] to-[#0a0304]/90 border-b border-burgundy/30 px-5 flex items-center justify-between text-white z-50">
-        <div class="flex items-center space-x-2.5">
-            <span class="text-gold text-lg">♫</span>
+    <header class="w-full h-13 bg-gradient-to-b from-[#120708] to-[#0a0304]/95 border-b border-burgundy/30 px-4 py-2 flex items-center justify-between text-white z-50 shrink-0">
+        <div class="flex items-center space-x-2">
+            <span class="text-gold text-base">♫</span>
             <div class="flex flex-col">
-                <span class="text-[9px] text-gold/80 tracking-widest uppercase font-cinzel">Music Background</span>
-                <span class="text-[11px] text-gray-300 font-sans truncate max-w-[160px]">Coming Up Roses — Harry Styles</span>
+                <span class="text-[8px] text-gold/80 tracking-widest uppercase font-cinzel">Music Background</span>
+                <span class="text-[11px] text-gray-200 font-sans truncate max-w-[175px]">Coming Up Roses — Harry Styles</span>
             </div>
         </div>
 
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-2.5">
             <!-- Music Wave Visualizer -->
             <div id="eq-waves" class="flex space-x-0.5 items-end h-3.5 opacity-0 transition-opacity duration-300">
                 <span class="w-0.5 h-2 bg-gold animate-bounce"></span>
@@ -226,40 +244,28 @@
                 <span class="w-0.5 h-2.5 bg-gold animate-bounce" style="animation-delay: 0.45s"></span>
             </div>
             
-            <button id="music-toggle" class="p-1.5 rounded-full border border-gold/40 hover:bg-gold/10 text-gold transition duration-300 flex items-center justify-center">
+            <button id="music-toggle" aria-label="Toggle Music" class="w-7 h-7 rounded-full border border-gold/45 hover:bg-gold/15 text-gold transition duration-300 flex items-center justify-center">
                 <svg id="play-icon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="pause-icon" class="w-3.5 h-3.5 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
-            <div class="text-[10px] border border-gold/30 px-1.5 py-0.5 rounded text-gold font-sans">ID | EN</div>
+            <div class="text-[10px] border border-gold/30 px-1.5 py-0.5 rounded text-gold/90 font-sans">ID | EN</div>
         </div>
     </header>
 
     <!-- Main Full-Page Book Canvas -->
-    <main class="flex-1 w-full flex items-center justify-center relative z-30">
+    <main class="flex-1 w-full flex items-center justify-center relative z-30 overflow-hidden">
         <div class="book-container">
             <div id="book" class="book">
 
-                <!-- PAGE 1: COVER -->
+                <!-- PAGE 1: COVER (Menggunakan cover.jpg + button-gold.png) -->
                 <div class="sheet active" id="sheet-0" data-page="1">
-                    <div class="page-face p-5 flex flex-col justify-between items-center text-center border-2 border-gold/30" style="background-image: url('cover.jpg'); background-size: cover; background-position: center;">
-                        <div class="w-full h-full border border-gold/15 rounded-lg flex flex-col justify-between items-center relative p-5 bg-black/10">
-                            <!-- Header text -->
-                            <div class="text-gold/60 text-[9px] font-cinzel tracking-widest mt-1 uppercase">The Wedding Storybook</div>
-                            
-                            <!-- Main Titles -->
-                            <div class="my-auto flex flex-col items-center">
-                                <h1 class="text-gold font-cinzelDeco text-3xl md:text-4xl leading-tight tracking-wider mb-1 drop-shadow-lg">Steel & Roses</h1>
-                                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mb-2"></div>
-                                <p class="text-gold/80 font-cinzel text-[10px] tracking-widest uppercase mb-4">The Wedding Storybook of Ali & Tiara</p>
-                            </div>
-
-                            <!-- Bottom Interaction -->
-                            <div class="w-full max-w-xs mb-1">
-                                <button onclick="nextPage()" class="w-full py-3 bg-gradient-to-r from-gold via-yellow-200 to-gold text-darkBurgundy font-cinzel font-bold text-xs rounded-full shadow-[0_4px_15px_rgba(212,175,55,0.5)] hover:brightness-110 active:scale-98 transition duration-300 tracking-widest uppercase">
-                                    ✦ Open Storybook ✦
-                                </button>
-                                <p class="text-[9px] text-gold/60 font-sans mt-2 animate-pulse">Swipe or Tap to Open ➔</p>
-                            </div>
+                    <div class="page-face border border-gold/30 relative" style="background-image: url('cover.jpg'); background-size: 100% 100%; background-position: center;">
+                        <!-- Area Tombol Emas di Ruang Kosong Bawah -->
+                        <div class="w-full absolute bottom-10 sm:bottom-12 left-0 right-0 px-8 flex flex-col items-center z-20">
+                            <button onclick="nextPage()" class="w-52 sm:w-60 transition duration-300 transform hover:scale-105 active:scale-95 cursor-pointer focus:outline-none">
+                                <img src="button-gold.png" alt="Open Storybook" class="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]">
+                            </button>
+                            <p class="text-[10px] text-gold/75 font-garamond italic mt-1 tracking-wide drop-shadow">Swipe or Tap to Open ➔</p>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
                     </div>
@@ -267,34 +273,37 @@
 
                 <!-- PAGE 2: CHAPTER I (The Princess) -->
                 <div class="sheet" id="sheet-1" data-page="2">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between z-10">
-                            <div class="text-center mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">Chapter I: The Princess</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mb-2"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between relative z-10">
+                            <!-- Judul Chapter di bawah ornamen mawar atas -->
+                            <div class="text-center shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">Chapter I: The Princess</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Image 1: Tiara -->
-                            <div class="flex-1 min-h-[160px] max-h-[250px] md:max-h-[300px] rounded border border-gold/30 overflow-hidden relative shadow-md">
-                                <img src="image1.jpeg" alt="The Princess" class="w-full h-full object-cover grayscale brightness-95 sepia-[0.15]">
-                                <div class="absolute inset-0 bg-gradient-to-t from-darkBurgundy/25 to-transparent"></div>
+                            <!-- Portrait Frame (Proporsi vertikal & object-top agar wajah utuh) -->
+                            <div class="portrait-frame w-[155px] h-[195px] sm:w-[180px] sm:h-[225px] mx-auto my-2 rounded-sm overflow-hidden shrink-0">
+                                <img src="image1.jpeg" alt="The Princess" class="w-full h-full object-cover object-top sepia-[0.15] contrast-[1.03]">
                             </div>
 
-                            <div class="mt-3 text-burgundy text-xs md:text-sm leading-relaxed text-justify px-1 font-garamond md:text-[15px]">
-                                <span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.
-                                <br><br>
-                                Her name was <strong class="font-cinzel text-burgundy">Tiara</strong>.
-                                <br><br>
-                                With a heart full of dreams, she wondered when her destined love would finally find her.
+                            <!-- Narasi -->
+                            <div class="text-burgundy text-[12.5px] sm:text-[14px] leading-[1.42] text-left font-garamond space-y-1.5 my-auto">
+                                <p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p>
+                                <p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p>
+                                <p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>
                             </div>
 
-                            <div class="flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Cover</span>
-                                <span>Page 1 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <!-- Navigasi Bawah di atas ornamen mawar bawah -->
+                            <div class="flex flex-col items-center shrink-0 mt-1">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 1 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -303,36 +312,36 @@
 
                 <!-- PAGE 3: CHAPTER II (The Dark Knight) -->
                 <div class="sheet" id="sheet-2" data-page="3">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between z-10">
-                            <div class="text-center mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">Chapter II: The Dark Knight</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mb-2"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between relative z-10">
+                            <div class="text-center shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">Chapter II: The Dark Knight</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Image 2: Ali -->
-                            <div class="flex-1 min-h-[160px] max-h-[250px] md:max-h-[300px] rounded border border-gold/30 overflow-hidden relative shadow-md">
-                                <img src="image2.jpeg" alt="The Dark Knight" class="w-full h-full object-cover grayscale brightness-90 sepia-[0.15]">
-                                <div class="absolute inset-0 bg-gradient-to-t from-darkBurgundy/25 to-transparent"></div>
+                            <!-- Portrait Frame -->
+                            <div class="portrait-frame w-[155px] h-[195px] sm:w-[180px] sm:h-[225px] mx-auto my-2 rounded-sm overflow-hidden shrink-0">
+                                <img src="image2.jpeg" alt="The Dark Knight" class="w-full h-full object-cover object-top sepia-[0.15] contrast-[1.03]">
                             </div>
 
-                            <div class="mt-3 text-burgundy text-xs md:text-sm leading-relaxed text-justify px-1 font-garamond md:text-[15px]">
-                                <span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.
-                                <br><br>
-                                He was no prince. He wore no crown. He sought no throne.
-                                <br><br>
-                                Yet beneath his cold steel armor lay a heart capable of the deepest love.
-                                <br><br>
-                                His name was <strong class="font-cinzel text-burgundy">Ali</strong>.
+                            <!-- Narasi -->
+                            <div class="text-burgundy text-[12px] sm:text-[13.5px] leading-[1.38] text-left font-garamond space-y-1.5 my-auto">
+                                <p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p>
+                                <p>He was no prince. He wore no crown. He sought no throne.</p>
+                                <p>Yet beneath his cold steel armor lay a heart capable of the deepest love.</p>
+                                <p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>
                             </div>
 
-                            <div class="flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 2 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0 mt-1">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 2 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -341,34 +350,35 @@
 
                 <!-- PAGE 4: CHAPTER III (The Meeting) -->
                 <div class="sheet" id="sheet-3" data-page="4">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between z-10">
-                            <div class="text-center mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">Chapter III: The Meeting</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mb-2"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between relative z-10">
+                            <div class="text-center shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">Chapter III: The Meeting</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Image 3: Ali & Tiara -->
-                            <div class="flex-1 min-h-[160px] max-h-[250px] md:max-h-[300px] rounded border border-gold/30 overflow-hidden relative shadow-md">
-                                <img src="image3.jpeg" alt="The Meeting" class="w-full h-full object-cover grayscale brightness-95 sepia-[0.15]">
-                                <div class="absolute inset-0 bg-gradient-to-t from-darkBurgundy/25 to-transparent"></div>
+                            <!-- Portrait Frame -->
+                            <div class="portrait-frame w-[155px] h-[195px] sm:w-[180px] sm:h-[225px] mx-auto my-2 rounded-sm overflow-hidden shrink-0">
+                                <img src="image3.jpeg" alt="The Meeting" class="w-full h-full object-cover object-top sepia-[0.15] contrast-[1.03]">
                             </div>
 
-                            <div class="mt-3 text-burgundy text-xs md:text-sm leading-relaxed text-justify px-1 font-garamond md:text-[15px]">
-                                <span class="dropcap">F</span>ate works in mysterious ways. Beyond the castle walls, where shadows met the light, their paths crossed not by grand design, but by a quiet, unexpected twist of destiny.
-                                <br><br>
-                                In that fleeting moment, the lonely knight found warmth he had never known, and the princess saw a gentle soul beneath the dark steel.
-                                <br><br>
-                                Without hesitation, they chose to walk the same path—together.
+                            <!-- Narasi -->
+                            <div class="text-burgundy text-[12px] sm:text-[13.5px] leading-[1.38] text-left font-garamond space-y-1.5 my-auto">
+                                <p><span class="dropcap">F</span>ate works in mysterious ways. Beyond the castle walls, where shadows met the light, their paths crossed not by grand design, but by a quiet, unexpected twist of destiny.</p>
+                                <p>In that fleeting moment, the lonely knight found warmth he had never known, and the princess saw a gentle soul beneath the dark steel.</p>
+                                <p>Without hesitation, they chose to walk the same path—together.</p>
                             </div>
 
-                            <div class="flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 3 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0 mt-1">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 3 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -377,37 +387,39 @@
 
                 <!-- PAGE 5: CHAPTER IV (Through Every Trial) -->
                 <div class="sheet" id="sheet-4" data-page="5">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between z-10">
-                            <div class="text-center mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">Chapter IV: Through Every Trial</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mb-2"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between relative z-10">
+                            <div class="text-center shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">Chapter IV: Through Every Trial</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <div class="mt-1 text-burgundy text-xs md:text-sm leading-relaxed text-justify px-1 font-garamond md:text-[15px]">
-                                <span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.
-                                <br><br>
-                                Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home.
+                            <div class="text-burgundy text-[12px] sm:text-[13.5px] leading-[1.4] text-left font-garamond space-y-1.5 mt-1">
+                                <p><span class="dropcap">T</span>he road ahead was not without storms. Shadows rose and trials stood in their way, yet their bond only grew stronger.</p>
+                                <p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home.</p>
                             </div>
 
                             <!-- Chapter 4 Emblem: Shield, Sword & Roses -->
-                            <div class="my-2.5 flex justify-center items-center">
-                                <div class="w-36 h-36 md:w-44 md:h-44 flex items-center justify-center">
+                            <div class="my-1.5 flex justify-center items-center shrink-0">
+                                <div class="w-32 h-32 sm:w-38 sm:h-38 flex items-center justify-center">
                                     <img src="chapter4-emblem.png" alt="Steel & Roses Emblem" class="max-w-full max-h-full object-contain">
                                 </div>
                             </div>
 
-                            <div class="text-burgundy text-xs md:text-sm leading-relaxed text-justify px-1 font-garamond md:text-[15px]">
-                                And when the dust finally settled and they reached their destination, one truth remained: their greatest victory was each other—and so, they vowed to begin their forever.
+                            <div class="text-burgundy text-[12px] sm:text-[13.5px] leading-[1.4] text-left font-garamond mb-1">
+                                <p>And when the dust finally settled and they reached their destination, one truth remained: their greatest victory was each other—and so, they vowed to begin their forever.</p>
                             </div>
 
-                            <div class="flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 4 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 4 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -416,40 +428,42 @@
 
                 <!-- PAGE 6: THE WEDDING ANNOUNCEMENT -->
                 <div class="sheet" id="sheet-5" data-page="6">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between items-center text-center z-10">
-                            <div class="mt-2">
-                                <h2 class="font-cinzel text-burgundy text-xs md:text-sm font-bold tracking-widest uppercase">The Wedding Announcement</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto my-1.5"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between items-center text-center relative z-10">
+                            <div class="shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-sm sm:text-base font-bold tracking-widest uppercase">The Wedding Announcement</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <p class="text-[10px] md:text-xs text-burgundy/80 font-garamond italic leading-tight max-w-[240px]">
+                            <p class="text-xs sm:text-sm text-burgundy/85 font-garamond italic leading-snug max-w-[260px]">
                                 With grateful hearts and the blessing of our parents, we joyfully invite you to celebrate the marriage of
                             </p>
 
-                            <div class="my-2 flex flex-col items-center">
-                                <h1 class="font-pinyon text-burgundy text-4xl leading-none">Tiara</h1>
-                                <span class="font-cinzel text-gold text-[10px] tracking-widest block my-0.5">&</span>
-                                <h1 class="font-pinyon text-burgundy text-4xl leading-none">Ali</h1>
+                            <div class="my-1 flex flex-col items-center">
+                                <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Tiara</h1>
+                                <span class="font-cinzel text-[#9c7a3c] text-xs tracking-widest block my-0.5">&amp;</span>
+                                <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Ali</h1>
                             </div>
 
-                            <!-- Cameo Frame -->
-                            <div class="w-28 h-28 md:w-34 md:h-34 rounded-full border border-gold/30 overflow-hidden relative shadow-md my-1">
-                                <img src="image3.jpeg" alt="Tiara & Ali" class="w-full h-full object-cover grayscale brightness-95 sepia-[0.15]">
-                                <div class="absolute inset-0 bg-gradient-to-t from-darkBurgundy/30 to-transparent"></div>
+                            <!-- Cameo Portrait Frame -->
+                            <div class="portrait-frame w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden shrink-0">
+                                <img src="image3.jpeg" alt="Tiara & Ali" class="w-full h-full object-cover object-top sepia-[0.15]">
                             </div>
 
-                            <p class="text-[10px] md:text-xs text-burgundy/80 font-garamond leading-relaxed max-w-xs mt-1">
+                            <p class="text-xs sm:text-sm text-burgundy/85 font-garamond leading-relaxed max-w-[260px]">
                                 Together with our beloved families, we invite you to share in the beginning of our forever.
                             </p>
 
-                            <div class="w-full flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 5 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 5 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -458,53 +472,46 @@
 
                 <!-- PAGE 7: DATE & VENUE -->
                 <div class="sheet" id="sheet-6" data-page="7">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between items-center text-center z-10">
-                            <div class="mt-2">
-                                <h2 class="font-cinzel text-burgundy text-xs md:text-sm font-bold tracking-widest uppercase">The Celebration & Sacred Vows</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto my-1.5"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between items-center text-center relative z-10">
+                            <div class="shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-sm sm:text-base font-bold tracking-wider uppercase">The Celebration &amp; Sacred Vows</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <div class="my-1.5">
-                                <p class="font-cinzel text-burgundy text-xs md:text-sm font-bold tracking-wide">Saturday, 24 October 2026</p>
-                                <div class="text-[10px] md:text-xs text-burgundy/80 font-garamond mt-1 space-y-0.5">
+                            <div class="space-y-1">
+                                <p class="font-cinzel text-burgundy text-xs sm:text-sm font-bold tracking-wide">Saturday, 24 October 2026</p>
+                                <div class="text-xs sm:text-sm text-burgundy/85 font-garamond space-y-0.5">
                                     <p>Holy Matrimony: 09.00 AM – 11.00 AM</p>
                                     <p>Wedding Reception: 06.00 PM – 09.00 PM</p>
                                 </div>
                             </div>
 
-                            <div class="my-1">
-                                <p class="font-cinzel text-gold text-[9px] tracking-widest uppercase">VENUE</p>
-                                <p class="font-garamond text-burgundy font-bold text-xs md:text-sm mt-0.5">The Grand Ballroom</p>
-                                <p class="font-garamond text-burgundy text-[10px] md:text-xs">Royal Heritage Pavilion, Jakarta</p>
+                            <div class="w-16 h-[1px] bg-[#9c7a3c]/40"></div>
+
+                            <div>
+                                <p class="font-cinzel text-[#8c6b30] text-[10px] font-bold tracking-widest uppercase">VENUE</p>
+                                <p class="font-garamond text-burgundy font-bold text-sm sm:text-base mt-0.5">The Grand Ballroom</p>
+                                <p class="font-garamond text-burgundy text-xs sm:text-sm">Royal Heritage Pavilion, Jakarta</p>
                             </div>
 
-                            <!-- Visual sketches -->
-                            <div class="grid grid-cols-2 gap-2 w-full my-1 max-w-xs">
-                                <div class="h-16 border border-burgundy/20 rounded bg-white/40 overflow-hidden flex flex-col items-center justify-center p-1 text-center">
-                                    <span class="text-base mb-0.5">🏰</span>
-                                    <span class="text-[8px] text-burgundy/70 font-cinzel tracking-wider">Heritage Pavilion</span>
-                                </div>
-                                <div class="h-16 border border-burgundy/20 rounded bg-white/40 overflow-hidden flex flex-col items-center justify-center p-1 text-center">
-                                    <span class="text-base mb-0.5">📍</span>
-                                    <span class="text-[8px] text-burgundy/70 font-cinzel tracking-wider">Location Map</span>
-                                </div>
-                            </div>
-
-                            <div class="w-full max-w-xs space-y-1.5">
-                                <a href="https://maps.google.com" target="_blank" class="block w-full py-2 bg-burgundy text-gold font-cinzel text-[10px] tracking-widest rounded hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase">
+                            <div class="w-full max-w-[240px] space-y-2">
+                                <a href="https://maps.google.com" target="_blank" class="block w-full py-2 bg-burgundy text-goldLight border border-[#9c7a3c] font-cinzel text-[10px] tracking-widest rounded shadow hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase">
                                     ✦ View Location Map ✦
                                 </a>
-                                <p class="text-[9px] text-burgundy/70 font-sans">Dress Code: Dark Romantic / Formal Elegance</p>
+                                <p class="text-[10px] text-burgundy/75 font-garamond italic">Dress Code: Dark Romantic / Formal Elegance</p>
                             </div>
 
-                            <div class="w-full flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 6 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 6 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
                         <div class="page-curl" onclick="nextPage()"></div>
@@ -513,26 +520,26 @@
 
                 <!-- PAGE 8: RSVP & WELL WISHES -->
                 <div class="sheet" id="sheet-7" data-page="8">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between z-10">
-                            <div class="text-center mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">RSVP & Well Wishes</h2>
-                                <p class="text-[9px] text-burgundy/60 font-garamond italic">Kindly respond by October 10, 2026</p>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto my-1"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between relative z-10">
+                            <div class="text-center shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">RSVP &amp; Well Wishes</h2>
+                                <p class="text-[10px] text-burgundy/70 font-garamond italic">Kindly respond by October 10, 2026</p>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
                             <!-- RSVP Form -->
-                            <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-2 text-left text-burgundy text-[10px] md:text-xs flex-1 overflow-y-auto custom-scroll pr-1">
+                            <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-2 text-left text-burgundy text-xs my-auto overflow-y-auto custom-scroll px-0.5">
                                 <div>
-                                    <label class="block font-cinzel text-[8px] md:text-[9px] text-burgundy/80 mb-0.5">Full Name</label>
-                                    <input type="text" id="rsvp-name" required placeholder="Enter your name..." class="w-full px-2 py-1.5 border border-burgundy/30 rounded bg-white/50 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy text-[10px]">
+                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5">Full Name</label>
+                                    <input type="text" id="rsvp-name" required placeholder="Enter your name..." class="w-full px-2.5 py-1.5 border border-[#9c7a3c]/60 rounded bg-white/55 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy text-xs">
                                 </div>
                                 <div>
-                                    <label class="block font-cinzel text-[8px] md:text-[9px] text-burgundy/80 mb-0.5">Will you attend?</label>
-                                    <div class="flex space-x-3 mt-0.5 text-[9px]">
+                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5">Will you attend?</label>
+                                    <div class="flex space-x-3 text-[11px] font-garamond font-semibold">
                                         <label class="flex items-center space-x-1 cursor-pointer">
                                             <input type="radio" name="attendance" value="Joyfully Attend" required class="accent-burgundy">
                                             <span>Joyfully Attend</span>
@@ -544,74 +551,75 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block font-cinzel text-[8px] md:text-[9px] text-burgundy/80 mb-0.5">Number of Guests</label>
-                                    <select id="rsvp-guests" class="w-full px-2 py-1.5 border border-burgundy/30 rounded bg-white/50 text-burgundy focus:outline-none focus:border-burgundy text-[10px]">
+                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5">Number of Guests</label>
+                                    <select id="rsvp-guests" class="w-full px-2.5 py-1 border border-[#9c7a3c]/60 rounded bg-white/55 text-burgundy focus:outline-none focus:border-burgundy text-xs">
                                         <option value="1">1 Person</option>
                                         <option value="2">2 Persons</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block font-cinzel text-[8px] md:text-[9px] text-burgundy/80 mb-0.5">Wishes for the Couple</label>
-                                    <textarea id="rsvp-wishes" required rows="2" placeholder="Leave your warm wishes..." class="w-full px-2 py-1.5 border border-burgundy/30 rounded bg-white/50 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy resize-none text-[10px]"></textarea>
+                                    <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5">Wishes for the Couple</label>
+                                    <textarea id="rsvp-wishes" required rows="2" placeholder="Leave your warm wishes..." class="w-full px-2.5 py-1 border border-[#9c7a3c]/60 rounded bg-white/55 text-burgundy placeholder-burgundy/40 focus:outline-none focus:border-burgundy resize-none text-xs"></textarea>
                                 </div>
-                                <button type="submit" class="w-full py-2 bg-burgundy text-gold font-cinzel text-[10px] tracking-widest rounded hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase mt-1">
-                                    ✦ Send RSVP & Wishes ✦
+                                <button type="submit" class="w-full py-2 bg-burgundy text-goldLight border border-[#9c7a3c] font-cinzel text-[10px] tracking-widest rounded shadow hover:bg-darkBurgundy active:scale-98 transition duration-300 uppercase">
+                                    ✦ Send RSVP &amp; Wishes ✦
                                 </button>
                             </form>
 
-                            <div class="flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 7 of 8</span>
-                                <span class="cursor-pointer hover:text-burgundy" onclick="nextPage()">Next Page ➔</span>
+                            <div class="flex flex-col items-center shrink-0 mt-1">
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 7 of 8</span>
+                                    <button onclick="nextPage()" class="hover:opacity-70 px-1">▶</button>
+                                </div>
+                                <span class="text-[9px] text-burgundy/65 font-garamond italic mt-0.5">Swipe to Turn Page →</span>
                             </div>
                         </div>
-                        <div class="page-curl" onclick="prevPage()"></div>
+                        <div class="page-curl" onclick="nextPage()"></div>
                     </div>
                 </div>
 
                 <!-- PAGE 9: CLOSING (Forever Begins) -->
                 <div class="sheet" id="sheet-8" data-page="9">
-                    <div class="page-face parchment-bg p-5 flex flex-col justify-between relative">
+                    <div class="page-face parchment-bg relative">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
-                        <div class="p-3 md:p-4 h-full flex flex-col justify-between items-center text-center z-10">
-                            <div class="mt-2">
-                                <h2 class="font-cinzel text-burgundy text-sm md:text-base font-bold tracking-widest mb-0.5">And So, Forever Begins...</h2>
-                                <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mb-2"></div>
+                        <div class="w-full h-full pt-10 pb-10 px-7 sm:pt-12 sm:pb-12 sm:px-9 flex flex-col justify-between items-center text-center relative z-10">
+                            <div class="shrink-0">
+                                <h2 class="font-cinzel text-burgundy text-base sm:text-lg font-bold tracking-wide">And So, Forever Begins...</h2>
+                                <div class="w-20 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <div class="my-auto space-y-3 max-w-xs">
-                                <p class="font-garamond italic text-burgundy text-xs md:text-sm leading-relaxed">
+                            <div class="my-auto space-y-2.5 max-w-[260px]">
+                                <p class="font-garamond italic text-burgundy text-xs sm:text-sm leading-relaxed">
                                     "For even in the darkest of kingdoms, love could shine brighter than any crown."
                                 </p>
                                 
                                 <!-- Cameo Portrait -->
-                                <div class="w-26 h-26 md:w-30 md:h-30 mx-auto rounded-full border border-gold/40 overflow-hidden shadow-md">
-                                    <img src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover grayscale brightness-95 sepia-[0.15]">
+                                <div class="portrait-frame w-26 h-26 sm:w-30 sm:h-30 mx-auto rounded-full overflow-hidden">
+                                    <img src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover object-top sepia-[0.15]">
                                 </div>
 
-                                <p class="font-garamond text-burgundy text-xs">
+                                <p class="font-garamond text-burgundy text-xs sm:text-sm">
                                     Thank you for being a part of our story.
                                 </p>
 
                                 <div>
-                                    <p class="font-garamond text-[9px] text-burgundy/60 uppercase tracking-widest">With Love,</p>
-                                    <p class="font-pinyon text-burgundy text-3xl leading-none mt-1">Tiara & Ali</p>
+                                    <p class="font-cinzel text-[9px] text-burgundy/70 uppercase tracking-widest">With Love,</p>
+                                    <p class="font-pinyon text-burgundy text-3xl sm:text-4xl leading-none mt-1">Tiara &amp; Ali</p>
                                 </div>
                             </div>
 
-                            <div class="w-full space-y-1.5 mt-2">
-                                <div class="text-[10px] text-gold">🌹 ⚔️ 🌹</div>
-                                <button onclick="goToCover()" class="text-[10px] font-cinzel text-burgundy/60 hover:text-burgundy underline tracking-wider uppercase">
-                                    Close Book ✦ Back to Cover
+                            <div class="flex flex-col items-center shrink-0 space-y-1.5">
+                                <button onclick="goToCover()" class="text-[10px] font-cinzel font-bold text-burgundy hover:opacity-75 underline tracking-wider uppercase">
+                                    ✦ Back to Cover ✦
                                 </button>
-                            </div>
-
-                            <div class="w-full flex justify-between items-center text-[10px] font-cinzel text-burgundy/60 mt-2 border-t border-burgundy/10 pt-1.5">
-                                <span class="cursor-pointer hover:text-burgundy" onclick="prevPage()">⏮ Back</span>
-                                <span>Page 8 of 8</span>
-                                <span>End</span>
+                                <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
+                                    <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
+                                    <span>Page 8 of 8</span>
+                                    <span class="opacity-40 px-1">•</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -622,14 +630,14 @@
     </main>
 
     <!-- Bottom Navigation Bar -->
-    <footer class="w-full h-14 bg-gradient-to-t from-[#0a0304] to-[#120708] border-t border-burgundy/30 px-5 flex items-center justify-between text-gold/70 z-40">
-        <button onclick="prevPage()" class="px-3 py-1.5 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
+    <footer class="w-full h-12 bg-gradient-to-t from-[#0a0304] to-[#120708] border-t border-burgundy/30 px-5 flex items-center justify-between text-gold/75 z-40 shrink-0">
+        <button onclick="prevPage()" class="px-2 py-1 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
             <span>◀</span> <span>Previous</span>
         </button>
-        <div id="bottom-pagination" class="text-[10px] md:text-[11px] font-cinzel tracking-widest text-gray-400">
+        <div id="bottom-pagination" class="text-[10px] font-cinzel tracking-widest text-gray-300">
             Cover
         </div>
-        <button onclick="nextPage()" class="px-3 py-1.5 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
+        <button onclick="nextPage()" class="px-2 py-1 hover:text-gold transition font-cinzel text-[11px] flex items-center space-x-1">
             <span>Next</span> <span>▶</span>
         </button>
     </footer>
@@ -651,19 +659,27 @@
 
         musicToggle.addEventListener('click', toggleMusic);
 
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                eqWaves.classList.remove('opacity-0');
+            }).catch(err => {
+                console.log("Audio unlock required:", err);
+            });
+        }
+
         function toggleMusic() {
             if (isMusicPlaying) {
                 bgMusic.pause();
+                isMusicPlaying = false;
                 playIcon.classList.remove('hidden');
                 pauseIcon.classList.add('hidden');
                 eqWaves.classList.add('opacity-0');
             } else {
-                bgMusic.play().catch(e => console.log("Audio requires interaction"));
-                playIcon.classList.add('hidden');
-                pauseIcon.classList.remove('hidden');
-                eqWaves.classList.remove('opacity-0');
+                playMusic();
             }
-            isMusicPlaying = !isMusicPlaying;
         }
 
         function playFlipSound() {
@@ -673,15 +689,13 @@
         }
 
         function updateBookState() {
-            // Update bottom navigation page counter
             if (currentPage === 1) {
                 bottomPagination.textContent = "Cover";
             } else {
                 bottomPagination.textContent = `Page ${currentPage - 1} of 8`;
             }
 
-            // Sheet 3D flipping logic
-            sheets.forEach((sheet, index) => {
+            sheets.forEach((sheet) => {
                 const sheetPage = parseInt(sheet.getAttribute('data-page'));
                 
                 if (sheetPage < currentPage) {
@@ -698,14 +712,12 @@
                     sheet.style.zIndex = totalPages - sheetPage;
                 }
             });
-
-            // Autoplay music on first interaction
-            if (!isMusicPlaying && currentPage > 1) {
-                toggleMusic();
-            }
         }
 
         function nextPage() {
+            if (!isMusicPlaying) {
+                playMusic();
+            }
             if (currentPage < totalPages) {
                 playFlipSound();
                 currentPage++;
@@ -751,7 +763,6 @@
             const name = document.getElementById('rsvp-name').value;
             const attendance = document.querySelector('input[name="attendance"]:checked').value;
             const guests = document.getElementById('rsvp-guests').value;
-            const wishes = document.getElementById('rsvp-wishes').value;
 
             alert(`Terima kasih, ${name}!\nKehadiran: ${attendance} (${guests} orang)\nUcapan Anda telah terkirim.`);
             document.getElementById('rsvp-form').reset();
