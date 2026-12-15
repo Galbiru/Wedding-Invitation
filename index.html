@@ -86,7 +86,10 @@
         /* Single Page Sheet Layering */
         .sheet {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             transform-style: preserve-3d;
             transform-origin: left center;
             transition: transform 0.9s cubic-bezier(0.25, 1, 0.35, 1), z-index 0.3s;
@@ -105,7 +108,10 @@
         /* Page Faces */
         .page-face {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             transform-style: preserve-3d;
@@ -126,7 +132,10 @@
 
         .page-border-roses {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background-image: url('border-roses.png');
             background-size: 100% 100%;
             background-repeat: no-repeat;
@@ -219,7 +228,10 @@
         /* Dynamic shadow overlay on flip */
         .sheet-shadow {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 15;
             background: linear-gradient(to right, rgba(0,0,0,0.18), transparent 15%, transparent 85%, rgba(0,0,0,0.18));
@@ -285,8 +297,7 @@
 
                 <!-- PAGE 1: COVER -->
                 <div class="sheet active" id="sheet-0" data-page="1">
-                    <div class="page-face border border-gold/30 relative" style="background-image: url('cover.jpg'); background-size: 100% 100%; background-position: center;">
-                        <!-- Gold Plaque Button Positioned Cleanly in Lower Leather Space -->
+                    <div class="page-face border border-gold/30" style="background-image: url('cover.jpg'); background-size: 100% 100%; background-position: center;">
                         <div class="w-full absolute bottom-[14.5%] left-0 right-0 flex justify-center z-20 px-6">
                             <button onclick="nextPage()" class="w-[58%] max-w-[225px] transition duration-300 transform hover:scale-105 active:scale-95 cursor-pointer focus:outline-none">
                                 <img src="button-gold.png" alt="Open Storybook" class="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
@@ -298,7 +309,7 @@
 
                 <!-- PAGE 2: CHAPTER I (The Princess) -->
                 <div class="sheet" id="sheet-1" data-page="2">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -308,19 +319,16 @@
                                 <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Portrait Frame -->
                             <div class="portrait-frame h-[34%] aspect-[3/4] mx-auto my-1.5 rounded-sm overflow-hidden shrink-0">
                                 <img src="image1.jpeg" alt="The Princess" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
                             </div>
 
-                            <!-- Narrative -->
                             <div class="story-text space-y-1.5 my-auto" data-i18n="ch1_body">
                                 <p><span class="dropcap">O</span>nce upon a time, in a distant kingdom, there lived a beautiful princess who patiently awaited the arrival of her true love.</p>
                                 <p>Her name was <strong class="font-cinzel text-burgundy font-bold">Tiara</strong>.</p>
                                 <p>With a heart full of dreams, she wondered when her destined love would finally find her.</p>
                             </div>
 
-                            <!-- Bottom Pill Navigation -->
                             <div class="flex flex-col items-center shrink-0 pt-1">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
@@ -335,7 +343,7 @@
 
                 <!-- PAGE 3: CHAPTER II (The Dark Knight) -->
                 <div class="sheet" id="sheet-2" data-page="3">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -345,12 +353,10 @@
                                 <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Portrait Frame -->
                             <div class="portrait-frame h-[33%] aspect-[3/4] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
                                 <img src="image2.jpeg" alt="The Dark Knight" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
                             </div>
 
-                            <!-- Narrative -->
                             <div class="story-text space-y-1 my-auto" data-i18n="ch2_body">
                                 <p><span class="dropcap">F</span>ar beyond the kingdom's gates, a dark knight wandered through the shadows, clad in black Gothic plate armor, carrying a sword forged through countless battles.</p>
                                 <p>He was no prince. He wore no crown. He sought no throne.</p>
@@ -358,7 +364,6 @@
                                 <p>His name was <strong class="font-cinzel text-burgundy font-bold">Ali</strong>.</p>
                             </div>
 
-                            <!-- Bottom Pill Navigation -->
                             <div class="flex flex-col items-center shrink-0 pt-1">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
@@ -373,7 +378,7 @@
 
                 <!-- PAGE 4: CHAPTER III (The Meeting) -->
                 <div class="sheet" id="sheet-3" data-page="4">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -383,19 +388,16 @@
                                 <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- Portrait Frame -->
                             <div class="portrait-frame h-[33%] aspect-[3/4] mx-auto my-1 rounded-sm overflow-hidden shrink-0">
                                 <img src="image3.jpeg" alt="The Meeting" class="w-full h-full object-cover object-top sepia-[0.12] contrast-[1.03]">
                             </div>
 
-                            <!-- Narrative -->
                             <div class="story-text space-y-1 my-auto" data-i18n="ch3_body">
                                 <p><span class="dropcap">F</span>ate works in mysterious ways. Beyond the castle walls, where shadows met the light, their paths crossed not by grand design, but by a quiet, unexpected twist of destiny.</p>
                                 <p>In that fleeting moment, the lonely knight found warmth he had never known, and the princess saw a gentle soul beneath the dark steel.</p>
                                 <p>Without hesitation, they chose to walk the same path—together.</p>
                             </div>
 
-                            <!-- Bottom Pill Navigation -->
                             <div class="flex flex-col items-center shrink-0 pt-1">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
@@ -410,7 +412,7 @@
 
                 <!-- PAGE 5: CHAPTER IV (Through Every Trial) -->
                 <div class="sheet" id="sheet-4" data-page="5">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -425,7 +427,6 @@
                                 <p>Through every battle, Ali stood bravely at the front, shielding her from harm, while Tiara’s unwavering faith and encouragement became the light that guided him home.</p>
                             </div>
 
-                            <!-- Chapter 4 Emblem -->
                             <div class="my-1 flex justify-center items-center h-[26%] shrink-0">
                                 <img src="chapter4-emblem.png" alt="Steel & Roses Emblem" class="h-full w-auto object-contain">
                             </div>
@@ -434,7 +435,6 @@
                                 <p>And when the dust finally settled and they reached their destination, one truth remained: their greatest victory was each other—and so, they vowed to begin their forever.</p>
                             </div>
 
-                            <!-- Bottom Pill Navigation -->
                             <div class="flex flex-col items-center shrink-0 pt-1">
                                 <div class="page-pill px-4 py-0.5 rounded-full flex items-center space-x-3 text-[10px] font-cinzel font-bold">
                                     <button onclick="prevPage()" class="hover:opacity-70 px-1">◀</button>
@@ -449,7 +449,7 @@
 
                 <!-- PAGE 6: THE WEDDING ANNOUNCEMENT -->
                 <div class="sheet" id="sheet-5" data-page="6">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -469,7 +469,6 @@
                                 <h1 class="font-pinyon text-burgundy text-4xl sm:text-5xl leading-none">Ali</h1>
                             </div>
 
-                            <!-- Cameo Portrait Frame -->
                             <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
                                 <img src="image3.jpeg" alt="Tiara & Ali" class="w-full h-full object-cover object-top sepia-[0.12]">
                             </div>
@@ -492,7 +491,7 @@
 
                 <!-- PAGE 7: DATE & VENUE -->
                 <div class="sheet" id="sheet-6" data-page="7">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -539,7 +538,7 @@
 
                 <!-- PAGE 8: RSVP & WELL WISHES -->
                 <div class="sheet" id="sheet-7" data-page="8">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -550,7 +549,6 @@
                                 <div class="w-16 h-[1px] bg-burgundy/30 mx-auto mt-1"></div>
                             </div>
 
-                            <!-- RSVP Form -->
                             <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-1.5 text-left text-burgundy text-xs my-auto overflow-y-auto custom-scroll pr-0.5">
                                 <div>
                                     <label class="block font-cinzel text-[9px] font-bold text-burgundy/85 mb-0.5" data-i18n="rsvp_name_lbl">Full Name</label>
@@ -599,7 +597,7 @@
 
                 <!-- PAGE 9: CLOSING (Forever Begins) -->
                 <div class="sheet" id="sheet-8" data-page="9">
-                    <div class="page-face parchment-bg relative">
+                    <div class="page-face parchment-bg">
                         <div class="page-border-roses"></div>
                         <div class="sheet-shadow"></div>
                         
@@ -613,7 +611,6 @@
                                 "For even in the darkest of kingdoms, love could shine brighter than any crown."
                             </p>
                             
-                            <!-- Cameo Portrait -->
                             <div class="portrait-frame h-[25%] aspect-square rounded-full overflow-hidden shrink-0">
                                 <img src="image3.jpeg" alt="Forever Begins" class="w-full h-full object-cover object-top sepia-[0.12]">
                             </div>
